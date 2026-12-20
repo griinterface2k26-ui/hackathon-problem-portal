@@ -313,9 +313,10 @@
     <div class="panel">
       <div class="panel-header">
         <h2>Projector QR Code &amp; Participant Link</h2>
+        <button class="btn btn-sm" onclick="openQrFullscreen()">&#x26F6; Full Screen QR</button>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:center;">
-        <div id="qrBox" style="background:#fff;padding:10px;border-radius:12px;display:inline-flex;">
+        <div id="qrBox" onclick="openQrFullscreen()" title="Click for Full Screen" style="background:#fff;padding:10px;border-radius:12px;display:inline-flex;cursor:pointer;">
           <img id="qrImg" alt="Participant QR Code" width="160" height="160" style="display:block;" />
         </div>
         <div style="flex:1;min-width:220px;">
@@ -325,6 +326,17 @@
           <div id="lanLinks"></div>
         </div>
       </div>
+    </div>
+
+    <!-- Fullscreen QR Modal for Projector -->
+    <div id="qrFullscreenModal" class="hidden" style="position:fixed;inset:0;z-index:9999;background:#0b1020;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;">
+      <button onclick="closeQrFullscreen()" class="btn btn-outline" style="position:fixed;top:20px;right:20px;">Close (ESC)</button>
+      <h2 id="qrFsTitle" style="font-size:28px;font-weight:800;margin-bottom:8px;">Scan to Unlock Your Problem Statement</h2>
+      <p style="color:var(--muted);font-size:16px;margin-bottom:24px;">Enter your Team Name &amp; Team Number on your mobile</p>
+      <div style="background:#fff;padding:20px;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,0.6);">
+        <img id="qrFsImg" alt="Fullscreen QR Code" style="width:min(70vw, 420px);height:min(70vw, 420px);display:block;" />
+      </div>
+      <div id="qrFsUrl" style="margin-top:20px;font-family:monospace;font-size:20px;font-weight:700;color:#a5b4fc;"></div>
     </div>
 
     <!-- Tabs -->
@@ -502,6 +514,9 @@
       const primaryUrl = (!isLocalhost ? location.origin : (lanUrls[0] || location.origin));
       const qrImg = document.getElementById('qrImg');
       qrImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + encodeURIComponent(primaryUrl);
+      document.getElementById('qrFsImg').src = 'https://api.qrserver.com/v1/create-qr-code/?size=500x500&data=' + encodeURIComponent(primaryUrl);
+      document.getElementById('qrFsUrl').textContent = primaryUrl;
+      document.getElementById('qrFsTitle').textContent = eventTitle + ' — Scan for Problem Statement';
 
       const urls = isLocalhost ? (lanUrls.length ? lanUrls : [location.origin]) : [location.origin];
       linksDiv.innerHTML = urls.map((u) => `
@@ -571,6 +586,26 @@
     function copyText(txt) {
       navigator.clipboard.writeText(txt).then(() => alert('Copied: ' + txt));
     }
+
+    function openQrFullscreen() {
+      const modal = document.getElementById('qrFullscreenModal');
+      modal.classList.remove('hidden');
+      if (modal.requestFullscreen) {
+        modal.requestFullscreen().catch(() => {});
+      }
+    }
+
+    function closeQrFullscreen() {
+      const modal = document.getElementById('qrFullscreenModal');
+      modal.classList.add('hidden');
+      if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeQrFullscreen();
+    });
 
     function switchTab(name, btn) {
       document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
