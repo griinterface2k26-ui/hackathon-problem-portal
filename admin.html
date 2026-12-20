@@ -3,63 +3,103 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Organizer Admin — Hackathon Portal</title>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <title>Organizer Admin — SW Hackathon 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0b1020;
-      --surface: #131a31;
-      --surface-2: #1b2442;
-      --border: rgba(255, 255, 255, 0.1);
-      --text: #f3f6ff;
-      --muted: #9aa7c7;
-      --accent: #6366f1;
-      --success: #10b981;
-      --warning: #f59e0b;
+      --bg: #09090b;
+      --surface: rgba(20, 20, 24, 0.85);
+      --surface-2: rgba(30, 30, 38, 0.9);
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #fafafa;
+      --muted: #a1a1aa;
+      --gold: #f59e0b;
+      --gold-light: #fbbf24;
+      --emerald: #10b981;
       --danger: #ef4444;
-      --radius: 14px;
+      --radius: 18px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       min-height: 100dvh;
-      padding: 20px 16px 48px;
+      padding: 24px 16px 56px;
       line-height: 1.5;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 36px 36px;
+      pointer-events: none;
+      z-index: 0;
     }
 
     .wrap {
       max-width: 1120px;
       margin: 0 auto;
+      position: relative;
+      z-index: 1;
+      animation: fadeUp 0.45s ease-out;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .login-box {
-      max-width: 400px;
-      margin: 60px auto;
+      max-width: 410px;
+      margin: 70px auto;
       background: var(--surface);
+      backdrop-filter: blur(20px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 26px 22px;
+      padding: 28px 24px;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+      animation: fadeUp 0.45s ease-out;
     }
 
-    .login-box h1 { font-size: 22px; margin-bottom: 6px; }
-    .login-box p { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
+    .login-box::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), var(--emerald), transparent);
+    }
+
+    .login-box h1 { font-family: 'Space Grotesk', sans-serif; font-size: 24px; margin-bottom: 6px; }
+    .login-box p { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
 
     input, select, textarea {
       width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
+      padding: 11px 13px;
+      border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
       font-size: 14px;
+      font-family: inherit;
       outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--accent);
+    input:focus, select:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
     }
 
     .btn {
@@ -67,22 +107,26 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 10px 15px;
-      border-radius: 10px;
+      padding: 10px 16px;
+      border-radius: 11px;
       border: none;
-      background: var(--accent);
-      color: #fff;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #09090b;
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
+      font-family: inherit;
       cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.2s, opacity 0.2s;
     }
 
-    .btn:hover { opacity: 0.92; }
-    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+    .btn:hover { box-shadow: 0 8px 20px rgba(245, 158, 11, 0.25); }
+    .btn:active { transform: scale(0.97); }
+    .btn-sm { padding: 7px 12px; font-size: 12px; border-radius: 9px; }
     .btn-outline { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
-    .btn-success { background: var(--success); }
-    .btn-warning { background: #d97706; }
-    .btn-danger { background: var(--danger); }
+    .btn-outline:hover { box-shadow: none; border-color: rgba(255,255,255,0.22); }
+    .btn-success { background: var(--emerald); color: #052e16; }
+    .btn-warning { background: #f59e0b; color: #09090b; }
+    .btn-danger { background: var(--danger); color: #fff; }
 
     .topbar {
       display: flex;
@@ -90,10 +134,17 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
 
-    .topbar h1 { font-size: 24px; font-weight: 800; }
+    .topbar h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #ffffff 20%, #fde68a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
     .topbar p { font-size: 13px; color: var(--muted); }
 
     .stats {
@@ -107,17 +158,20 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px 16px;
+      padding: 16px 18px;
+      transition: transform 0.2s, border-color 0.2s;
     }
 
-    .stat-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
-    .stat-val { font-size: 26px; font-weight: 800; margin-top: 4px; }
+    .stat:hover { transform: translateY(-2px); border-color: rgba(245, 158, 11, 0.35); }
+    .stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
+    .stat-val { font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; margin-top: 4px; }
 
     .panel {
       background: var(--surface);
+      backdrop-filter: blur(16px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px;
+      padding: 20px;
       margin-bottom: 18px;
     }
 
@@ -127,16 +181,11 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
-    .panel-header h2 { font-size: 17px; font-weight: 700; }
-
-    .actions-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .panel-header h2 { font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700; }
+    .actions-row { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .url-chip {
       display: inline-flex;
@@ -152,57 +201,34 @@
       margin-bottom: 8px;
     }
 
-    .table-wrap {
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 14px;
-    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
 
     th, td {
       text-align: left;
-      padding: 11px 10px;
+      padding: 12px 10px;
       border-bottom: 1px solid var(--border);
       vertical-align: middle;
     }
 
-    th {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-    }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; }
 
     .pin-badge {
       font-family: monospace;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
-      background: rgba(99, 102, 241, 0.16);
-      color: #c7d2fe;
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--gold-light);
       padding: 4px 9px;
       border-radius: 7px;
       display: inline-block;
     }
 
-    .status-claimed {
-      color: #6ee7b7;
-      font-weight: 600;
-      font-size: 13px;
-    }
+    .status-claimed { color: #6ee7b7; font-weight: 600; font-size: 13px; }
+    .status-unclaimed { color: var(--muted); font-size: 13px; }
 
-    .status-unclaimed {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
 
     .tab-btn {
       padding: 9px 16px;
@@ -211,14 +237,16 @@
       background: var(--surface);
       color: var(--muted);
       cursor: pointer;
-      font-weight: 600;
-      font-size: 14px;
+      font-weight: 700;
+      font-size: 13px;
+      font-family: inherit;
+      transition: all 0.2s;
     }
 
     .tab-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #09090b;
+      border-color: transparent;
     }
 
     .settings-grid {
@@ -230,10 +258,12 @@
 
     .field label {
       display: block;
-      font-size: 12px;
+      font-size: 11px;
       color: var(--muted);
       margin-bottom: 6px;
-      font-weight: 600;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
     }
 
     .toggle-row {
@@ -247,32 +277,39 @@
       cursor: pointer;
     }
 
-    .toggle-row input {
-      width: auto;
-      transform: scale(1.2);
-    }
-
-    .error {
-      color: #fca5a5;
-      font-size: 13px;
-      margin-bottom: 10px;
-    }
-
+    .toggle-row input { width: auto; transform: scale(1.2); }
+    .error { color: #fca5a5; font-size: 13px; margin-bottom: 12px; }
     .hidden { display: none !important; }
+
+    /* Fullscreen QR pulse */
+    .qr-frame {
+      background: #fff;
+      padding: 22px;
+      border-radius: 24px;
+      box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.25), 0 25px 70px rgba(0, 0, 0, 0.75);
+      animation: pulseGlow 2.5s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.22), 0 25px 70px rgba(0, 0, 0, 0.75); }
+      50% { box-shadow: 0 0 0 12px rgba(245, 158, 11, 0.4), 0 25px 70px rgba(0, 0, 0, 0.75); }
+    }
   </style>
 </head>
 <body>
+  <div class="bg-grid"></div>
+
   <!-- Login View -->
   <div id="loginView" class="login-box">
-    <h1>Organizer Admin</h1>
-    <p>Only the event organizer can view all problem statements and team mappings.</p>
+    <h1>Organizer Console</h1>
+    <p>Sign in to manage problem statements and display the Projector QR Code.</p>
     <div id="loginError" class="error hidden"></div>
     <form id="loginForm">
-      <div class="field" style="margin-bottom: 14px;">
+      <div class="field" style="margin-bottom: 16px;">
         <label for="adminPass">Admin Password</label>
         <input type="password" id="adminPass" placeholder="Enter admin password" required />
       </div>
-      <button type="submit" class="btn" style="width: 100%;">Sign In</button>
+      <button type="submit" class="btn" style="width: 100%; padding: 13px;">Sign In &rarr;</button>
     </form>
   </div>
 
@@ -281,7 +318,7 @@
     <div class="topbar">
       <div>
         <h1 id="dashTitle">Hackathon Organizer Console</h1>
-        <p>Manage team numbers, secret PINs, and problem statement assignments</p>
+        <p>Manage team numbers, problem statement mappings, and projector QR</p>
       </div>
       <div class="actions-row">
         <button class="btn btn-outline" onclick="loadOverview()">Refresh</button>
@@ -289,7 +326,6 @@
       </div>
     </div>
 
-    <!-- Stats -->
     <div class="stats">
       <div class="stat">
         <div class="stat-label">Total Team Slots</div>
@@ -297,11 +333,11 @@
       </div>
       <div class="stat">
         <div class="stat-label">Claimed</div>
-        <div class="stat-val" id="statClaimed" style="color: var(--success);">0</div>
+        <div class="stat-val" id="statClaimed" style="color: var(--emerald);">0</div>
       </div>
       <div class="stat">
         <div class="stat-label">Remaining</div>
-        <div class="stat-val" id="statRemaining" style="color: var(--warning);">0</div>
+        <div class="stat-val" id="statRemaining" style="color: var(--gold-light);">0</div>
       </div>
       <div class="stat">
         <div class="stat-label">Problem Statements</div>
@@ -309,14 +345,14 @@
       </div>
     </div>
 
-    <!-- Mobile Share Links & Projector QR -->
+    <!-- Projector QR & Share Link -->
     <div class="panel">
       <div class="panel-header">
         <h2>Projector QR Code &amp; Participant Link</h2>
         <button class="btn btn-sm" onclick="openQrFullscreen()">&#x26F6; Full Screen QR</button>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:center;">
-        <div id="qrBox" onclick="openQrFullscreen()" title="Click for Full Screen" style="background:#fff;padding:10px;border-radius:12px;display:inline-flex;cursor:pointer;">
+        <div id="qrBox" onclick="openQrFullscreen()" title="Click for Full Screen" style="background:#fff;padding:10px;border-radius:14px;display:inline-flex;cursor:pointer;">
           <img id="qrImg" alt="Participant QR Code" width="160" height="160" style="display:block;" />
         </div>
         <div style="flex:1;min-width:220px;">
@@ -329,24 +365,22 @@
     </div>
 
     <!-- Fullscreen QR Modal for Projector -->
-    <div id="qrFullscreenModal" class="hidden" style="position:fixed;inset:0;z-index:9999;background:#0b1020;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;">
+    <div id="qrFullscreenModal" class="hidden" style="position:fixed;inset:0;z-index:9999;background:#09090b;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;">
       <button onclick="closeQrFullscreen()" class="btn btn-outline" style="position:fixed;top:20px;right:20px;">Close (ESC)</button>
-      <h2 id="qrFsTitle" style="font-size:28px;font-weight:800;margin-bottom:8px;">Scan to Unlock Your Problem Statement</h2>
-      <p style="color:var(--muted);font-size:16px;margin-bottom:24px;">Enter your Team Name &amp; Team Number on your mobile</p>
-      <div style="background:#fff;padding:20px;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,0.6);">
+      <h2 id="qrFsTitle" style="font-family:'Space Grotesk',sans-serif;font-size:32px;font-weight:700;margin-bottom:8px;">Scan to Unlock Your Problem Statement</h2>
+      <p style="color:var(--muted);font-size:16px;margin-bottom:28px;">Enter your Team Name &amp; Team Number on your mobile</p>
+      <div class="qr-frame">
         <img id="qrFsImg" alt="Fullscreen QR Code" style="width:min(70vw, 420px);height:min(70vw, 420px);display:block;" />
       </div>
-      <div id="qrFsUrl" style="margin-top:20px;font-family:monospace;font-size:20px;font-weight:700;color:#a5b4fc;"></div>
+      <div id="qrFsUrl" style="margin-top:24px;font-family:monospace;font-size:20px;font-weight:700;color:#fbbf24;"></div>
     </div>
 
-    <!-- Tabs -->
     <div class="tabs">
       <button class="tab-btn active" onclick="switchTab('teams', this)">Team Assignments</button>
       <button class="tab-btn" onclick="switchTab('questions', this)">Problem Statements</button>
       <button class="tab-btn" onclick="switchTab('settings', this)">Settings</button>
     </div>
 
-    <!-- Tab 1: Teams -->
     <div id="tab-teams" class="panel">
       <div class="panel-header">
         <h2>Team Number &rarr; Question Mapping</h2>
@@ -373,7 +407,6 @@
       </div>
     </div>
 
-    <!-- Tab 2: Questions -->
     <div id="tab-questions" class="panel hidden">
       <div class="panel-header">
         <h2>All Problem Statements</h2>
@@ -393,7 +426,6 @@
       </div>
     </div>
 
-    <!-- Tab 3: Settings -->
     <div id="tab-settings" class="panel hidden">
       <div class="panel-header">
         <h2>Event Settings</h2>
@@ -407,7 +439,7 @@
           <label>Privacy Mode</label>
           <label class="toggle-row">
             <input type="checkbox" id="setRequirePin" />
-            <span>Require Secret PIN (recommended)</span>
+            <span>Require Secret PIN</span>
           </label>
         </div>
         <div class="field">
@@ -422,7 +454,7 @@
   </div>
 
   <script>
-    const STATIC_FALLBACK_B64 = "eyJldmVudFRpdGxlIjoiU1cgSGFja2F0aG9uIDIwMjYiLCJxdWVzdGlvbnMiOlt7ImlkIjoxLCJ0aXRsZSI6IkFJLVBvd2VyZWQgTWlzaW5mb3JtYXRpb24gRGV0ZWN0aW9uIiwiZGVzY3JpcHRpb24iOiJEZXZlbG9wIGEgc3lzdGVtIHRvIGFuYWx5c2Ugb25saW5lIGNvbnRlbnQgYW5kIGlkZW50aWZ5IHBvdGVudGlhbGx5IG1hbmlwdWxhdGVkIG9yIG1pc2xlYWRpbmcgaW5mb3JtYXRpb24uIn0seyJpZCI6MiwidGl0bGUiOiJQaGlzaGluZyBXZWJzaXRlIERldGVjdGlvbiBTeXN0ZW0iLCJkZXNjcmlwdGlvbiI6IkRldmVsb3AgYSBtYWNoaW5lLWxlYXJuaW5nLWJhc2VkIHN5c3RlbSB0byBpZGVudGlmeSBzdXNwaWNpb3VzIHdlYnNpdGVzIHVzaW5nIFVSTCBhbmQgd2VicGFnZSBjaGFyYWN0ZXJpc3RpY3MuIn0seyJpZCI6MywidGl0bGUiOiJDaXZpY0ZpeDogQ29tbXVuaXR5IElzc3VlIFJlcG9ydGluZyBTeXN0ZW0iLCJkZXNjcmlwdGlvbiI6IkNyZWF0ZSBhIHBsYXRmb3JtIGZvciBjaXRpemVucyB0byByZXBvcnQgbG9jYWwgaXNzdWVzIGFuZCB0cmFjayB0aGVpciByZXNvbHV0aW9uLiJ9LHsiaWQiOjQsInRpdGxlIjoiRXZlbnRFYXNlOiBDb2xsZWdlIEV2ZW50IE1hbmFnZW1lbnQgU3lzdGVtIiwiZGVzY3JpcHRpb24iOiJCdWlsZCBhIHBsYXRmb3JtIHdoZXJlIHN0dWRlbnRzIGNhbiByZWdpc3RlciBmb3IgZXZlbnRzLCB2aWV3IHNjaGVkdWxlcywgcmVjZWl2ZSB1cGRhdGVzLCBhbmQgZG93bmxvYWQgcGFydGljaXBhdGlvbiBjZXJ0aWZpY2F0ZXMuIn0seyJpZCI6NSwidGl0bGUiOiJCb29rTG9vcDogRGlnaXRhbCBCb29rIFNoYXJpbmcgUGxhdGZvcm0iLCJkZXNjcmlwdGlvbiI6IkNyZWF0ZSBhIHBsYXRmb3JtIHdoZXJlIHN0dWRlbnRzIGNhbiBzaGFyZSwgZXhjaGFuZ2UsIGJvcnJvdywgYW5kIGRvbmF0ZSBib29rcyB3aXRoaW4gdGhlaXIgY29sbGVnZS4ifSx7ImlkIjo2LCJ0aXRsZSI6IkRpZ2l0YWwgQ2VydGlmaWNhdGUgSXNzdWluZyBhbmQgVmVyaWZpY2F0aW9uIFBvcnRhbCIsImRlc2NyaXB0aW9uIjoiQWxsb3cgaW5zdGl0dXRpb25zIHRvIGlzc3VlIGNlcnRpZmljYXRlcyBhbmQgZW1wbG95ZXJzIHRvIHZlcmlmeSB0aGVpciBhdXRoZW50aWNpdHkuIn0seyJpZCI6NywidGl0bGUiOiJDb2xsZWdlIENvbXBsYWludCBUcmFja2VyIiwiZGVzY3JpcHRpb24iOiJTdHVkZW50cyBvZnRlbiBkbyBub3Qga25vdyB3aGF0IGhhcHBlbnMgdG8gdGhlaXIgY29tcGxhaW50cy4gQnVpbGQgYSBwb3J0YWwgdG8gcmVnaXN0ZXIgYSBjb21wbGFpbnQsIHNlbmQgaXQgdG8gdGhlIHJpZ2h0IGRlcGFydG1lbnQsIGFuZCB0cmFjayBpdCB1bnRpbCBpdCBpcyBzb2x2ZWQuIn0seyJpZCI6OCwidGl0bGUiOiJEaWdpdGFsIEJsb29kIERvbm9yIENvbm5lY3Rpb24gUGxhdGZvcm0iLCJkZXNjcmlwdGlvbiI6IkRldmVsb3AgYSBwbGF0Zm9ybSB0aGF0IGNvbm5lY3RzIHBlb3BsZSBzZWFyY2hpbmcgZm9yIGJsb29kIHdpdGggZG9ub3JzIGJhc2VkIG9uIGJsb29kIGdyb3VwIGFuZCBsb2NhdGlvbi4ifSx7ImlkIjo5LCJ0aXRsZSI6IkFJLUJhc2VkIEZha2UgSm9iIERldGVjdGlvbiIsImRlc2NyaXB0aW9uIjoiQnVpbGQgYSBwbGF0Zm9ybSB0aGF0IGFuYWx5c2VzIGpvYiBhZHZlcnRpc2VtZW50cyBhbmQgZmxhZ3Mgc3VzcGljaW91cyByZWNydWl0bWVudCBwYXR0ZXJucy4ifSx7ImlkIjoxMCwidGl0bGUiOiJTbWFydCBQdWJsaWMgVHJhbnNwb3J0IE9wdGltaXphdGlvbiIsImRlc2NyaXB0aW9uIjoiRGV2ZWxvcCBhIHByZWRpY3RpdmUgc3lzdGVtIHRvIGFuYWx5c2UgcGFzc2VuZ2VyIGRlbWFuZCBhbmQgcmVjb21tZW5kIGltcHJvdmVkIHRyYW5zcG9ydCBzY2hlZHVsZXMuIn0seyJpZCI6MTEsInRpdGxlIjoiSW50ZWxsaWdlbnQgRS1XYXN0ZSBDbGFzc2lmaWNhdGlvbiIsImRlc2NyaXB0aW9uIjoiQ3JlYXRlIGEgc3lzdGVtIHRoYXQgY2xhc3NpZmllcyBlbGVjdHJvbmljIHdhc3RlIGFuZCByZWNvbW1lbmRzIGFwcHJvcHJpYXRlIHJlY3ljbGluZyBjaGFubmVscy4ifSx7ImlkIjoxMiwidGl0bGUiOiJVUEkgRnJhdWQgQWxlcnQgU3lzdGVtIiwiZGVzY3JpcHRpb24iOiJEZXZlbG9wIGEgbW9kZWwgdGhhdCBmbGFncyBzdXNwaWNpb3VzIHRyYW5zYWN0aW9uIHBhdHRlcm5zIGFuZCBzY2FtIG1lc3NhZ2VzLCBhbmQgd2FybnMgdXNlcnMgYmVmb3JlIHRoZXkgbWFrZSBhIHBheW1lbnQuIn0seyJpZCI6MTMsInRpdGxlIjoiU21hcnRBdHRlbmQ6IEZhY2UgUmVjb2duaXRpb24gQXR0ZW5kYW5jZSBTeXN0ZW0iLCJkZXNjcmlwdGlvbiI6IkJ1aWxkIGEgc3lzdGVtIHRoYXQgbWFya3Mgc3R1ZGVudCBhdHRlbmRhbmNlIGF1dG9tYXRpY2FsbHkgdXNpbmcgZmFjZSByZWNvZ25pdGlvbiBhbmQgZ2VuZXJhdGVzIGRhaWx5IGFuZCBtb250aGx5IGF0dGVuZGFuY2UgcmVwb3J0cy4ifSx7ImlkIjoxNCwidGl0bGUiOiJGYXJtQ29ubmVjdDogRmFybWVyIENyb3AgUHJpY2UgUGxhdGZvcm0iLCJkZXNjcmlwdGlvbiI6IkJ1aWxkIGEgcGxhdGZvcm0gd2hlcmUgZmFybWVycyBjYW4gc2VlIGxpdmUgbWFya2V0IHByaWNlcywgZ2V0IGNyb3AgcHJpY2UgcHJlZGljdGlvbnMsIGFuZCBjb25uZWN0IGRpcmVjdGx5IHdpdGggYnV5ZXJzLiJ9LHsiaWQiOjE1LCJ0aXRsZSI6Ikxvc3RMaW5rOiBDYW1wdXMgTG9zdCBhbmQgRm91bmQgUG9ydGFsIiwiZGVzY3JpcHRpb24iOiJDcmVhdGUgYSBwbGF0Zm9ybSB0byByZXBvcnQgbG9zdCBvciBmb3VuZCBpdGVtcywgbWF0Y2ggdGhlbSBhdXRvbWF0aWNhbGx5IHVzaW5nIGRlc2NyaXB0aW9ucyBvciBpbWFnZXMsIGFuZCBub3RpZnkgb3duZXJzLiJ9LHsiaWQiOjE2LCJ0aXRsZSI6IlN0dWR5QnVkZHk6IFBlZXIgTGVhcm5pbmcgUGxhdGZvcm0iLCJkZXNjcmlwdGlvbiI6IkRldmVsb3AgYSBzeXN0ZW0gdGhhdCBtYXRjaGVzIHN0dWRlbnRzIGZvciBzdHVkeSBncm91cHMgYW5kIGRvdWJ0LXNvbHZpbmcgYmFzZWQgb24gc3ViamVjdHMsIHNraWxsIGxldmVsLCBhbmQgYXZhaWxhYmlsaXR5LiJ9LHsiaWQiOjE3LCJ0aXRsZSI6IkZha2UgUmV2aWV3IERldGVjdGlvbiBTeXN0ZW0iLCJkZXNjcmlwdGlvbiI6IkJ1aWxkIGEgdG9vbCB0aGF0IGFuYWx5c2VzIHByb2R1Y3QgcmV2aWV3cyBhbmQgaWRlbnRpZmllcyBzcGFtLCBwYWlkLCBvciBib3QtZ2VuZXJhdGVkIHJldmlld3MuIn0seyJpZCI6MTgsInRpdGxlIjoiU2VjdXJlIERpZ2l0YWwgRXZpZGVuY2UgTWFuYWdlbWVudCIsImRlc2NyaXB0aW9uIjoiRGV2ZWxvcCBhIHBsYXRmb3JtIGZvciBzZWN1cmVseSBzdG9yaW5nIGRpZ2l0YWwgZXZpZGVuY2Ugd2l0aCB0aW1lc3RhbXBzLCBhY2Nlc3MgY29udHJvbCwgYW5kIGludGVncml0eSB2ZXJpZmljYXRpb24uIn0seyJpZCI6MTksInRpdGxlIjoiU3R1ZGVudCBEcm9wb3V0IFJpc2sgUHJlZGljdG9yIiwiZGVzY3JpcHRpb24iOiJEZXZlbG9wIGEgc3lzdGVtIHRoYXQgdXNlcyBhdHRlbmRhbmNlLCBtYXJrcywgYW5kIGVuZ2FnZW1lbnQgZGF0YSB0byBpZGVudGlmeSBhdC1yaXNrIHN0dWRlbnRzIGVhcmx5IGFuZCBzdWdnZXN0IGludGVydmVudGlvbnMuIn0seyJpZCI6MjAsInRpdGxlIjoiTWVkUmVtaW5kOiBNZWRpY2luZSBhbmQgSGVhbHRoIFRyYWNrZXIiLCJkZXNjcmlwdGlvbiI6IkJ1aWxkIGFuIGFwcCBmb3IgcGF0aWVudHMgYW5kIGVsZGVybHkgcGVvcGxlIHRvIHNjaGVkdWxlIG1lZGljaW5lIHJlbWluZGVycywgdHJhY2sgcmVmaWxscywgYW5kIHNoYXJlIHJlcG9ydHMgd2l0aCBmYW1pbHkgb3IgZG9jdG9ycy4ifV0sInRlYW1zIjpbeyJ0ZWFtTnVtYmVyIjoxLCJxdWVzdGlvbklkIjoxM30seyJ0ZWFtTnVtYmVyIjoyLCJxdWVzdGlvbklkIjoxMn0seyJ0ZWFtTnVtYmVyIjozLCJxdWVzdGlvbklkIjoxMX0seyJ0ZWFtTnVtYmVyIjo0LCJxdWVzdGlvbklkIjoxMH0seyJ0ZWFtTnVtYmVyIjo1LCJxdWVzdGlvbklkIjo3fSx7InRlYW1OdW1iZXIiOjYsInF1ZXN0aW9uSWQiOjE5fSx7InRlYW1OdW1iZXIiOjcsInF1ZXN0aW9uSWQiOjE3fSx7InRlYW1OdW1iZXIiOjgsInF1ZXN0aW9uSWQiOjE2fSx7InRlYW1OdW1iZXIiOjksInF1ZXN0aW9uSWQiOjJ9LHsidGVhbU51bWJlciI6MTAsInF1ZXN0aW9uSWQiOjE1fSx7InRlYW1OdW1iZXIiOjExLCJxdWVzdGlvbklkIjo4fSx7InRlYW1OdW1iZXIiOjEyLCJxdWVzdGlvbklkIjo2fSx7InRlYW1OdW1iZXIiOjEzLCJxdWVzdGlvbklkIjoxOH0seyJ0ZWFtTnVtYmVyIjoxNCwicXVlc3Rpb25JZCI6NH0seyJ0ZWFtTnVtYmVyIjoxNSwicXVlc3Rpb25JZCI6OX0seyJ0ZWFtTnVtYmVyIjoxNiwicXVlc3Rpb25JZCI6MjB9LHsidGVhbU51bWJlciI6MTcsInF1ZXN0aW9uSWQiOjV9LHsidGVhbU51bWJlciI6MTgsInF1ZXN0aW9uSWQiOjN9LHsidGVhbU51bWJlciI6MTksInF1ZXN0aW9uSWQiOjE0fSx7InRlYW1OdW1iZXIiOjIwLCJxdWVzdGlvbklkIjoxfV19";
+    const STATIC_STORE = {"eventTitle":"SW Hackathon 2026","questions":[{"id":1,"title":"AI-Powered Misinformation Detection","description":"Develop a system to analyse online content and identify potentially manipulated or misleading information."},{"id":2,"title":"Phishing Website Detection System","description":"Develop a machine-learning-based system to identify suspicious websites using URL and webpage characteristics."},{"id":3,"title":"CivicFix: Community Issue Reporting System","description":"Create a platform for citizens to report local issues and track their resolution."},{"id":4,"title":"EventEase: College Event Management System","description":"Build a platform where students can register for events, view schedules, receive updates, and download participation certificates."},{"id":5,"title":"BookLoop: Digital Book Sharing Platform","description":"Create a platform where students can share, exchange, borrow, and donate books within their college."},{"id":6,"title":"Digital Certificate Issuing and Verification Portal","description":"Allow institutions to issue certificates and employers to verify their authenticity."},{"id":7,"title":"College Complaint Tracker","description":"Students often do not know what happens to their complaints. Build a portal to register a complaint, send it to the right department, and track it until it is solved."},{"id":8,"title":"Digital Blood Donor Connection Platform","description":"Develop a platform that connects people searching for blood with donors based on blood group and location."},{"id":9,"title":"AI-Based Fake Job Detection","description":"Build a platform that analyses job advertisements and flags suspicious recruitment patterns."},{"id":10,"title":"Smart Public Transport Optimization","description":"Develop a predictive system to analyse passenger demand and recommend improved transport schedules."},{"id":11,"title":"Intelligent E-Waste Classification","description":"Create a system that classifies electronic waste and recommends appropriate recycling channels."},{"id":12,"title":"UPI Fraud Alert System","description":"Develop a model that flags suspicious transaction patterns and scam messages, and warns users before they make a payment."},{"id":13,"title":"SmartAttend: Face Recognition Attendance System","description":"Build a system that marks student attendance automatically using face recognition and generates daily and monthly attendance reports."},{"id":14,"title":"FarmConnect: Farmer Crop Price Platform","description":"Build a platform where farmers can see live market prices, get crop price predictions, and connect directly with buyers."},{"id":15,"title":"LostLink: Campus Lost and Found Portal","description":"Create a platform to report lost or found items, match them automatically using descriptions or images, and notify owners."},{"id":16,"title":"StudyBuddy: Peer Learning Platform","description":"Develop a system that matches students for study groups and doubt-solving based on subjects, skill level, and availability."},{"id":17,"title":"Fake Review Detection System","description":"Build a tool that analyses product reviews and identifies spam, paid, or bot-generated reviews."},{"id":18,"title":"Secure Digital Evidence Management","description":"Develop a platform for securely storing digital evidence with timestamps, access control, and integrity verification."},{"id":19,"title":"Student Dropout Risk Predictor","description":"Develop a system that uses attendance, marks, and engagement data to identify at-risk students early and suggest interventions."},{"id":20,"title":"MedRemind: Medicine and Health Tracker","description":"Build an app for patients and elderly people to schedule medicine reminders, track refills, and share reports with family or doctors."}],"teams":[{"teamNumber":1,"questionId":13},{"teamNumber":2,"questionId":12},{"teamNumber":3,"questionId":11},{"teamNumber":4,"questionId":10},{"teamNumber":5,"questionId":7},{"teamNumber":6,"questionId":19},{"teamNumber":7,"questionId":17},{"teamNumber":8,"questionId":16},{"teamNumber":9,"questionId":2},{"teamNumber":10,"questionId":15},{"teamNumber":11,"questionId":8},{"teamNumber":12,"questionId":6},{"teamNumber":13,"questionId":18},{"teamNumber":14,"questionId":4},{"teamNumber":15,"questionId":9},{"teamNumber":16,"questionId":20},{"teamNumber":17,"questionId":5},{"teamNumber":18,"questionId":3},{"teamNumber":19,"questionId":14},{"teamNumber":20,"questionId":1}]};
     let token = sessionStorage.getItem('ps_admin_token') || '';
     let isStaticMode = false;
     let overviewData = null;
@@ -433,13 +465,12 @@
 
     async function api(path, method = 'GET', body = null) {
       if (isStaticMode) {
-        const st = JSON.parse(atob(STATIC_FALLBACK_B64));
         return {
-          eventTitle: st.eventTitle,
+          eventTitle: STATIC_STORE.eventTitle,
           requirePin: false,
-          questions: st.questions,
-          teams: st.teams.map((t) => ({ ...t, pin: 'N/A', claimedName: null, claimedAt: null })),
-          lanUrls: [location.href.replace(/admin\.html.*$/, '')],
+          questions: STATIC_STORE.questions,
+          teams: STATIC_STORE.teams.map((t) => ({ ...t, pin: 'OFF', claimedName: null, claimedAt: null })),
+          lanUrls: [location.href.replace(/admin(\.html)?.*$/, '')],
           port: '',
         };
       }
@@ -536,18 +567,16 @@
       document.getElementById('setEventTitle').value = eventTitle;
       document.getElementById('setRequirePin').checked = requirePin;
 
-      // LAN URLs & QR
       const linksDiv = document.getElementById('lanLinks');
       const isLocalhost = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
       const basePageUrl = location.href.replace(/admin(\.html)?.*$/, '');
       const primaryUrl = (!isLocalhost ? basePageUrl : (lanUrls[0] || location.origin));
-      const qrImg = document.getElementById('qrImg');
-      qrImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + encodeURIComponent(primaryUrl);
+      document.getElementById('qrImg').src = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=' + encodeURIComponent(primaryUrl);
       document.getElementById('qrFsImg').src = 'https://api.qrserver.com/v1/create-qr-code/?size=500x500&data=' + encodeURIComponent(primaryUrl);
       document.getElementById('qrFsUrl').textContent = primaryUrl;
       document.getElementById('qrFsTitle').textContent = eventTitle + ' — Scan for Problem Statement';
 
-      const urls = isLocalhost ? (lanUrls.length ? lanUrls : [location.origin]) : [location.origin];
+      const urls = isLocalhost ? (lanUrls.length ? lanUrls : [location.origin]) : [basePageUrl];
       linksDiv.innerHTML = urls.map((u) => `
         <span class="url-chip">
           <span>${u}</span>
@@ -555,7 +584,6 @@
         </span>
       `).join('');
 
-      // Teams table
       const tbody = document.getElementById('teamsTableBody');
       tbody.innerHTML = teams.map((t) => {
         const options = questions.map((q) =>
@@ -565,7 +593,7 @@
         const claimedHtml = t.claimedName
           ? `<div class="status-claimed">${escapeHtml(t.claimedName)}</div>
              <div style="font-size:11px;color:var(--muted);">${new Date(t.claimedAt).toLocaleTimeString()}</div>`
-          : `<span class="status-unclaimed">Not claimed yet</span>`;
+          : `<span class="status-unclaimed">${isStaticMode ? 'Shuffled &amp; Ready' : 'Not claimed yet'}</span>`;
 
         return `
           <tr>
@@ -573,21 +601,20 @@
             <td><span class="pin-badge">${t.pin}</span></td>
             <td>${claimedHtml}</td>
             <td style="min-width:240px;">
-              <select onchange="assignQuestion(${t.teamNumber}, this.value)">
+              <select onchange="assignQuestion(${t.teamNumber}, this.value)" ${isStaticMode ? 'disabled' : ''}>
                 ${options}
               </select>
             </td>
             <td>
               <div class="actions-row">
-                <button class="btn btn-outline btn-sm" onclick="resetTeam(${t.teamNumber})">Reset</button>
-                <button class="btn btn-danger btn-sm" onclick="deleteTeam(${t.teamNumber})">Del</button>
+                <button class="btn btn-outline btn-sm" onclick="resetTeam(${t.teamNumber})" ${isStaticMode ? 'disabled' : ''}>Reset</button>
+                <button class="btn btn-danger btn-sm" onclick="deleteTeam(${t.teamNumber})" ${isStaticMode ? 'disabled' : ''}>Del</button>
               </div>
             </td>
           </tr>
         `;
       }).join('');
 
-      // Questions table
       const qBody = document.getElementById('questionsTableBody');
       qBody.innerHTML = questions.map((q) => {
         const assigned = teams.filter((t) => t.questionId === q.id).map((t) => `#${t.teamNumber}`).join(', ') || 'None';
@@ -650,9 +677,8 @@
     }
 
     async function shuffleTeams(onlyUnclaimed) {
-      const msg = onlyUnclaimed
-        ? 'Shuffle problem statements for unclaimed teams only?'
-        : 'Shuffle problem statements for ALL teams?';
+      if (isStaticMode) return alert('Live shuffle requires running server.js locally or on Render.');
+      const msg = onlyUnclaimed ? 'Shuffle unclaimed teams only?' : 'Shuffle ALL teams?';
       if (!confirm(msg)) return;
       await api('/api/admin/shuffle', 'POST', { onlyUnclaimed });
       await loadOverview();
@@ -666,6 +692,7 @@
     }
 
     async function addTeam() {
+      if (isStaticMode) return alert('Adding teams requires running server.js.');
       await api('/api/admin/add-team', 'POST', {});
       await loadOverview();
     }
@@ -677,6 +704,7 @@
     }
 
     async function addQuestionPrompt() {
+      if (isStaticMode) return alert('Adding questions requires running server.js.');
       const title = prompt('Enter Problem Statement Title:');
       if (!title) return;
       const description = prompt('Enter Problem Statement Description:');
@@ -687,6 +715,7 @@
 
     document.getElementById('settingsForm').addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (isStaticMode) return alert('Settings require running server.js.');
       const eventTitle = document.getElementById('setEventTitle').value.trim();
       const requirePin = document.getElementById('setRequirePin').checked;
       const newPassword = document.getElementById('setNewPassword').value.trim();

@@ -3,154 +3,233 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Hackathon Problem Statement Portal</title>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <title>SW Hackathon 2026 — Problem Statement</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0b1020;
-      --surface: #131a31;
-      --surface-2: #1b2442;
-      --border: rgba(255, 255, 255, 0.1);
-      --text: #f3f6ff;
-      --muted: #9aa7c7;
-      --accent: #6366f1;
-      --accent-2: #22d3ee;
-      --success: #10b981;
+      --bg: #09090b;
+      --surface: rgba(20, 20, 24, 0.82);
+      --surface-2: rgba(30, 30, 38, 0.85);
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #fafafa;
+      --muted: #a1a1aa;
+      --gold: #f59e0b;
+      --gold-light: #fbbf24;
+      --emerald: #10b981;
       --danger: #ef4444;
-      --radius: 16px;
+      --radius: 20px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: radial-gradient(circle at top right, #1e2952 0%, var(--bg) 55%);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
       color: var(--text);
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 20px 16px;
+      padding: 24px 16px;
       line-height: 1.5;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: radial-gradient(circle at center, black 35%, transparent 85%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.28;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatOrb 12s ease-in-out infinite alternate;
+    }
+
+    .orb-1 { width: 320px; height: 320px; background: #f59e0b; top: -90px; right: -80px; }
+    .orb-2 { width: 280px; height: 280px; background: #10b981; bottom: -90px; left: -80px; animation-delay: -5s; }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-25px, 25px) scale(1.12); }
     }
 
     .container {
       width: 100%;
       max-width: 460px;
+      position: relative;
+      z-index: 1;
+      animation: slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .brand {
-      text-align: center;
-      margin-bottom: 22px;
+    @keyframes slideUpFade {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
     }
+
+    .brand { text-align: center; margin-bottom: 24px; }
 
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
+      gap: 8px;
+      padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(99, 102, 241, 0.15);
-      border: 1px solid rgba(99, 102, 241, 0.35);
-      color: #a5b4fc;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--gold-light);
       font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
+      font-weight: 700;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold-light);
+      box-shadow: 0 0 10px var(--gold);
+      animation: pulseDot 1.8s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.75); }
     }
 
     .brand h1 {
-      font-size: 26px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      background: linear-gradient(135deg, #ffffff 0%, #a5b4fc 100%);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, #ffffff 20%, #fde68a 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .brand p {
-      color: var(--muted);
-      font-size: 14px;
-      margin-top: 6px;
-    }
+    .brand p { color: var(--muted); font-size: 14px; margin-top: 6px; }
 
     .card {
       background: var(--surface);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 24px 20px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+      padding: 26px 22px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      position: relative;
+      overflow: hidden;
     }
 
-    .field {
-      margin-bottom: 16px;
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), var(--emerald), transparent);
+      opacity: 0.85;
     }
+
+    .field { margin-bottom: 18px; }
 
     label {
       display: block;
-      font-size: 13px;
-      font-weight: 600;
-      color: #cbd5e1;
-      margin-bottom: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 8px;
     }
 
     input {
       width: 100%;
-      padding: 13px 14px;
-      border-radius: 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
       font-size: 16px;
+      font-family: inherit;
       outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      transition: border-color 0.25s, box-shadow 0.25s, transform 0.15s;
     }
 
     input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+      border-color: var(--gold);
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.16);
+      transform: translateY(-1px);
     }
 
-    input::placeholder {
-      color: #64748b;
-    }
+    input::placeholder { color: #52525b; }
 
     .btn {
       width: 100%;
-      padding: 14px 18px;
-      border-radius: 12px;
+      padding: 15px 20px;
+      border-radius: 14px;
       border: none;
-      background: linear-gradient(135deg, var(--accent), #4f46e5);
-      color: #fff;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #09090b;
       font-size: 16px;
-      font-weight: 700;
+      font-weight: 800;
+      font-family: inherit;
       cursor: pointer;
-      transition: transform 0.1s, opacity 0.2s;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.15s, box-shadow 0.25s;
+      box-shadow: 0 10px 25px rgba(245, 158, 11, 0.25);
       margin-top: 4px;
     }
 
-    .btn:active {
-      transform: scale(0.98);
+    .btn::after {
+      content: "";
+      position: absolute;
+      top: 0; left: -100%;
+      width: 60%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      transform: skewX(-20deg);
+      animation: shimmer 3.2s infinite;
     }
 
-    .btn:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
+    @keyframes shimmer {
+      0% { left: -100%; }
+      45%, 100% { left: 160%; }
     }
+
+    .btn:hover { box-shadow: 0 14px 30px rgba(245, 158, 11, 0.35); }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
     .btn-secondary {
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--muted);
-      margin-top: 14px;
+      margin-top: 16px;
       font-size: 14px;
-      padding: 11px 14px;
+      font-weight: 600;
+      padding: 12px 16px;
+      box-shadow: none;
     }
+
+    .btn-secondary::after { display: none; }
 
     .error-box {
       display: none;
@@ -161,24 +240,26 @@
       border-radius: 12px;
       font-size: 14px;
       margin-bottom: 16px;
+      animation: shake 0.35s ease-in-out;
     }
 
-    .error-box.show {
-      display: block;
+    .error-box.show { display: block; }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
     }
 
-    .result-card {
-      display: none;
-    }
-
+    .result-card { display: none; }
     .result-card.show {
       display: block;
-      animation: fadeIn 0.25s ease-out;
+      animation: revealCard 0.55s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes revealCard {
+      from { opacity: 0; transform: scale(0.94) translateY(16px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
     }
 
     .team-meta {
@@ -186,29 +267,23 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      padding-bottom: 14px;
+      padding-bottom: 16px;
       border-bottom: 1px solid var(--border);
       margin-bottom: 18px;
       flex-wrap: wrap;
     }
 
-    .team-pill {
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .team-pill strong {
-      color: var(--text);
-    }
+    .team-pill { font-size: 13px; color: var(--muted); }
+    .team-pill strong { color: var(--text); font-weight: 700; }
 
     .status-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       background: rgba(16, 185, 129, 0.14);
       color: #6ee7b7;
       border: 1px solid rgba(16, 185, 129, 0.35);
@@ -217,94 +292,71 @@
     .ps-label {
       font-size: 12px;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent-2);
-      font-weight: 700;
-      margin-bottom: 6px;
+      letter-spacing: 0.1em;
+      color: var(--gold-light);
+      font-weight: 800;
+      margin-bottom: 8px;
     }
 
     .ps-title {
-      font-size: 21px;
-      font-weight: 800;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
       line-height: 1.3;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       color: #ffffff;
     }
 
     .ps-desc {
       font-size: 15px;
-      color: #dbe4ff;
-      background: var(--surface-2);
+      color: #e4e4e7;
+      background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
       border-radius: 12px;
       padding: 16px;
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
-    .notice {
-      margin-top: 14px;
-      font-size: 12px;
-      color: var(--muted);
-      text-align: center;
-    }
-
-    .hidden {
-      display: none !important;
-    }
+    .notice { margin-top: 14px; font-size: 12px; color: var(--muted); text-align: center; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
+  <div class="bg-grid"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
   <div class="container">
     <div class="brand">
-      <div class="badge" id="eventBadge">Hackathon Portal</div>
+      <div class="badge"><span class="badge-dot"></span><span id="eventBadge">SW Hackathon 2026</span></div>
       <h1>Your Problem Statement</h1>
       <p>Enter your team details to unlock your assigned challenge.</p>
     </div>
 
-    <!-- Login / Claim Card -->
     <div class="card" id="claimCard">
       <div class="error-box" id="errorBox"></div>
       <form id="claimForm">
         <div class="field">
           <label for="teamName">Team Name</label>
-          <input
-            type="text"
-            id="teamName"
-            placeholder="e.g. Code Crafters"
-            autocomplete="organization"
-            required
-          />
+          <input type="text" id="teamName" placeholder="e.g. Code Crafters" autocomplete="organization" required />
         </div>
 
         <div class="field">
-          <label for="teamNumber">Team Number</label>
-          <input
-            type="number"
-            id="teamNumber"
-            inputmode="numeric"
-            min="1"
-            placeholder="e.g. 5"
-            required
-          />
+          <label for="teamNumber">Team Number (1 – 20)</label>
+          <input type="number" id="teamNumber" inputmode="numeric" min="1" placeholder="e.g. 5" required />
         </div>
 
         <div class="field hidden" id="pinField">
           <label for="teamPin">Secret PIN (given by organizer)</label>
-          <input
-            type="password"
-            id="teamPin"
-            inputmode="numeric"
-            maxlength="8"
-            placeholder="4-digit PIN"
-          />
+          <input type="password" id="teamPin" inputmode="numeric" maxlength="8" placeholder="4-digit PIN" />
         </div>
 
-        <button type="submit" class="btn" id="submitBtn">Unlock Problem Statement</button>
+        <button type="submit" class="btn" id="submitBtn">Unlock Problem Statement &rarr;</button>
       </form>
       <p class="notice">Each team can only view its own assigned problem statement.</p>
     </div>
 
-    <!-- Result Card -->
     <div class="card result-card" id="resultCard">
       <div class="team-meta">
         <div class="team-pill">
@@ -317,12 +369,13 @@
       <h2 class="ps-title" id="resTitle"></h2>
       <div class="ps-desc" id="resDesc"></div>
 
-      <p class="notice">Keep this screen or bookmark this page. Do not share with other teams.</p>
+      <p class="notice">Take a screenshot or keep this tab open. Do not share with other teams.</p>
       <button type="button" class="btn btn-secondary" id="switchBtn">Switch / Re-enter Team</button>
     </div>
   </div>
 
   <script>
+    const STATIC_STORE = {"eventTitle":"SW Hackathon 2026","questions":[{"id":1,"title":"AI-Powered Misinformation Detection","description":"Develop a system to analyse online content and identify potentially manipulated or misleading information."},{"id":2,"title":"Phishing Website Detection System","description":"Develop a machine-learning-based system to identify suspicious websites using URL and webpage characteristics."},{"id":3,"title":"CivicFix: Community Issue Reporting System","description":"Create a platform for citizens to report local issues and track their resolution."},{"id":4,"title":"EventEase: College Event Management System","description":"Build a platform where students can register for events, view schedules, receive updates, and download participation certificates."},{"id":5,"title":"BookLoop: Digital Book Sharing Platform","description":"Create a platform where students can share, exchange, borrow, and donate books within their college."},{"id":6,"title":"Digital Certificate Issuing and Verification Portal","description":"Allow institutions to issue certificates and employers to verify their authenticity."},{"id":7,"title":"College Complaint Tracker","description":"Students often do not know what happens to their complaints. Build a portal to register a complaint, send it to the right department, and track it until it is solved."},{"id":8,"title":"Digital Blood Donor Connection Platform","description":"Develop a platform that connects people searching for blood with donors based on blood group and location."},{"id":9,"title":"AI-Based Fake Job Detection","description":"Build a platform that analyses job advertisements and flags suspicious recruitment patterns."},{"id":10,"title":"Smart Public Transport Optimization","description":"Develop a predictive system to analyse passenger demand and recommend improved transport schedules."},{"id":11,"title":"Intelligent E-Waste Classification","description":"Create a system that classifies electronic waste and recommends appropriate recycling channels."},{"id":12,"title":"UPI Fraud Alert System","description":"Develop a model that flags suspicious transaction patterns and scam messages, and warns users before they make a payment."},{"id":13,"title":"SmartAttend: Face Recognition Attendance System","description":"Build a system that marks student attendance automatically using face recognition and generates daily and monthly attendance reports."},{"id":14,"title":"FarmConnect: Farmer Crop Price Platform","description":"Build a platform where farmers can see live market prices, get crop price predictions, and connect directly with buyers."},{"id":15,"title":"LostLink: Campus Lost and Found Portal","description":"Create a platform to report lost or found items, match them automatically using descriptions or images, and notify owners."},{"id":16,"title":"StudyBuddy: Peer Learning Platform","description":"Develop a system that matches students for study groups and doubt-solving based on subjects, skill level, and availability."},{"id":17,"title":"Fake Review Detection System","description":"Build a tool that analyses product reviews and identifies spam, paid, or bot-generated reviews."},{"id":18,"title":"Secure Digital Evidence Management","description":"Develop a platform for securely storing digital evidence with timestamps, access control, and integrity verification."},{"id":19,"title":"Student Dropout Risk Predictor","description":"Develop a system that uses attendance, marks, and engagement data to identify at-risk students early and suggest interventions."},{"id":20,"title":"MedRemind: Medicine and Health Tracker","description":"Build an app for patients and elderly people to schedule medicine reminders, track refills, and share reports with family or doctors."}],"teams":[{"teamNumber":1,"questionId":13},{"teamNumber":2,"questionId":12},{"teamNumber":3,"questionId":11},{"teamNumber":4,"questionId":10},{"teamNumber":5,"questionId":7},{"teamNumber":6,"questionId":19},{"teamNumber":7,"questionId":17},{"teamNumber":8,"questionId":16},{"teamNumber":9,"questionId":2},{"teamNumber":10,"questionId":15},{"teamNumber":11,"questionId":8},{"teamNumber":12,"questionId":6},{"teamNumber":13,"questionId":18},{"teamNumber":14,"questionId":4},{"teamNumber":15,"questionId":9},{"teamNumber":16,"questionId":20},{"teamNumber":17,"questionId":5},{"teamNumber":18,"questionId":3},{"teamNumber":19,"questionId":14},{"teamNumber":20,"questionId":1}]};
     const claimCard = document.getElementById('claimCard');
     const resultCard = document.getElementById('resultCard');
     const claimForm = document.getElementById('claimForm');
@@ -331,13 +384,8 @@
     const submitBtn = document.getElementById('submitBtn');
     const eventBadge = document.getElementById('eventBadge');
 
-    const STATIC_FALLBACK_B64 = "eyJldmVudFRpdGxlIjoiU1cgSGFja2F0aG9uIDIwMjYiLCJxdWVzdGlvbnMiOlt7ImlkIjoxLCJ0aXRsZSI6IkFJLVBvd2VyZWQgTWlzaW5mb3JtYXRpb24gRGV0ZWN0aW9uIiwiZGVzY3JpcHRpb24iOiJEZXZlbG9wIGEgc3lzdGVtIHRvIGFuYWx5c2Ugb25saW5lIGNvbnRlbnQgYW5kIGlkZW50aWZ5IHBvdGVudGlhbGx5IG1hbmlwdWxhdGVkIG9yIG1pc2xlYWRpbmcgaW5mb3JtYXRpb24uIn0seyJpZCI6MiwidGl0bGUiOiJQaGlzaGluZyBXZWJzaXRlIERldGVjdGlvbiBTeXN0ZW0iLCJkZXNjcmlwdGlvbiI6IkRldmVsb3AgYSBtYWNoaW5lLWxlYXJuaW5nLWJhc2VkIHN5c3RlbSB0byBpZGVudGlmeSBzdXNwaWNpb3VzIHdlYnNpdGVzIHVzaW5nIFVSTCBhbmQgd2VicGFnZSBjaGFyYWN0ZXJpc3RpY3MuIn0seyJpZCI6MywidGl0bGUiOiJDaXZpY0ZpeDogQ29tbXVuaXR5IElzc3VlIFJlcG9ydGluZyBTeXN0ZW0iLCJkZXNjcmlwdGlvbiI6IkNyZWF0ZSBhIHBsYXRmb3JtIGZvciBjaXRpemVucyB0byByZXBvcnQgbG9jYWwgaXNzdWVzIGFuZCB0cmFjayB0aGVpciByZXNvbHV0aW9uLiJ9LHsiaWQiOjQsInRpdGxlIjoiRXZlbnRFYXNlOiBDb2xsZWdlIEV2ZW50IE1hbmFnZW1lbnQgU3lzdGVtIiwiZGVzY3JpcHRpb24iOiJCdWlsZCBhIHBsYXRmb3JtIHdoZXJlIHN0dWRlbnRzIGNhbiByZWdpc3RlciBmb3IgZXZlbnRzLCB2aWV3IHNjaGVkdWxlcywgcmVjZWl2ZSB1cGRhdGVzLCBhbmQgZG93bmxvYWQgcGFydGljaXBhdGlvbiBjZXJ0aWZpY2F0ZXMuIn0seyJpZCI6NSwidGl0bGUiOiJCb29rTG9vcDogRGlnaXRhbCBCb29rIFNoYXJpbmcgUGxhdGZvcm0iLCJkZXNjcmlwdGlvbiI6IkNyZWF0ZSBhIHBsYXRmb3JtIHdoZXJlIHN0dWRlbnRzIGNhbiBzaGFyZSwgZXhjaGFuZ2UsIGJvcnJvdywgYW5kIGRvbmF0ZSBib29rcyB3aXRoaW4gdGhlaXIgY29sbGVnZS4ifSx7ImlkIjo2LCJ0aXRsZSI6IkRpZ2l0YWwgQ2VydGlmaWNhdGUgSXNzdWluZyBhbmQgVmVyaWZpY2F0aW9uIFBvcnRhbCIsImRlc2NyaXB0aW9uIjoiQWxsb3cgaW5zdGl0dXRpb25zIHRvIGlzc3VlIGNlcnRpZmljYXRlcyBhbmQgZW1wbG95ZXJzIHRvIHZlcmlmeSB0aGVpciBhdXRoZW50aWNpdHkuIn0seyJpZCI6NywidGl0bGUiOiJDb2xsZWdlIENvbXBsYWludCBUcmFja2VyIiwiZGVzY3JpcHRpb24iOiJTdHVkZW50cyBvZnRlbiBkbyBub3Qga25vdyB3aGF0IGhhcHBlbnMgdG8gdGhlaXIgY29tcGxhaW50cy4gQnVpbGQgYSBwb3J0YWwgdG8gcmVnaXN0ZXIgYSBjb21wbGFpbnQsIHNlbmQgaXQgdG8gdGhlIHJpZ2h0IGRlcGFydG1lbnQsIGFuZCB0cmFjayBpdCB1bnRpbCBpdCBpcyBzb2x2ZWQuIn0seyJpZCI6OCwidGl0bGUiOiJEaWdpdGFsIEJsb29kIERvbm9yIENvbm5lY3Rpb24gUGxhdGZvcm0iLCJkZXNjcmlwdGlvbiI6IkRldmVsb3AgYSBwbGF0Zm9ybSB0aGF0IGNvbm5lY3RzIHBlb3BsZSBzZWFyY2hpbmcgZm9yIGJsb29kIHdpdGggZG9ub3JzIGJhc2VkIG9uIGJsb29kIGdyb3VwIGFuZCBsb2NhdGlvbi4ifSx7ImlkIjo5LCJ0aXRsZSI6IkFJLUJhc2VkIEZha2UgSm9iIERldGVjdGlvbiIsImRlc2NyaXB0aW9uIjoiQnVpbGQgYSBwbGF0Zm9ybSB0aGF0IGFuYWx5c2VzIGpvYiBhZHZlcnRpc2VtZW50cyBhbmQgZmxhZ3Mgc3VzcGljaW91cyByZWNydWl0bWVudCBwYXR0ZXJucy4ifSx7ImlkIjoxMCwidGl0bGUiOiJTbWFydCBQdWJsaWMgVHJhbnNwb3J0IE9wdGltaXphdGlvbiIsImRlc2NyaXB0aW9uIjoiRGV2ZWxvcCBhIHByZWRpY3RpdmUgc3lzdGVtIHRvIGFuYWx5c2UgcGFzc2VuZ2VyIGRlbWFuZCBhbmQgcmVjb21tZW5kIGltcHJvdmVkIHRyYW5zcG9ydCBzY2hlZHVsZXMuIn0seyJpZCI6MTEsInRpdGxlIjoiSW50ZWxsaWdlbnQgRS1XYXN0ZSBDbGFzc2lmaWNhdGlvbiIsImRlc2NyaXB0aW9uIjoiQ3JlYXRlIGEgc3lzdGVtIHRoYXQgY2xhc3NpZmllcyBlbGVjdHJvbmljIHdhc3RlIGFuZCByZWNvbW1lbmRzIGFwcHJvcHJpYXRlIHJlY3ljbGluZyBjaGFubmVscy4ifSx7ImlkIjoxMiwidGl0bGUiOiJVUEkgRnJhdWQgQWxlcnQgU3lzdGVtIiwiZGVzY3JpcHRpb24iOiJEZXZlbG9wIGEgbW9kZWwgdGhhdCBmbGFncyBzdXNwaWNpb3VzIHRyYW5zYWN0aW9uIHBhdHRlcm5zIGFuZCBzY2FtIG1lc3NhZ2VzLCBhbmQgd2FybnMgdXNlcnMgYmVmb3JlIHRoZXkgbWFrZSBhIHBheW1lbnQuIn0seyJpZCI6MTMsInRpdGxlIjoiU21hcnRBdHRlbmQ6IEZhY2UgUmVjb2duaXRpb24gQXR0ZW5kYW5jZSBTeXN0ZW0iLCJkZXNjcmlwdGlvbiI6IkJ1aWxkIGEgc3lzdGVtIHRoYXQgbWFya3Mgc3R1ZGVudCBhdHRlbmRhbmNlIGF1dG9tYXRpY2FsbHkgdXNpbmcgZmFjZSByZWNvZ25pdGlvbiBhbmQgZ2VuZXJhdGVzIGRhaWx5IGFuZCBtb250aGx5IGF0dGVuZGFuY2UgcmVwb3J0cy4ifSx7ImlkIjoxNCwidGl0bGUiOiJGYXJtQ29ubmVjdDogRmFybWVyIENyb3AgUHJpY2UgUGxhdGZvcm0iLCJkZXNjcmlwdGlvbiI6IkJ1aWxkIGEgcGxhdGZvcm0gd2hlcmUgZmFybWVycyBjYW4gc2VlIGxpdmUgbWFya2V0IHByaWNlcywgZ2V0IGNyb3AgcHJpY2UgcHJlZGljdGlvbnMsIGFuZCBjb25uZWN0IGRpcmVjdGx5IHdpdGggYnV5ZXJzLiJ9LHsiaWQiOjE1LCJ0aXRsZSI6Ikxvc3RMaW5rOiBDYW1wdXMgTG9zdCBhbmQgRm91bmQgUG9ydGFsIiwiZGVzY3JpcHRpb24iOiJDcmVhdGUgYSBwbGF0Zm9ybSB0byByZXBvcnQgbG9zdCBvciBmb3VuZCBpdGVtcywgbWF0Y2ggdGhlbSBhdXRvbWF0aWNhbGx5IHVzaW5nIGRlc2NyaXB0aW9ucyBvciBpbWFnZXMsIGFuZCBub3RpZnkgb3duZXJzLiJ9LHsiaWQiOjE2LCJ0aXRsZSI6IlN0dWR5QnVkZHk6IFBlZXIgTGVhcm5pbmcgUGxhdGZvcm0iLCJkZXNjcmlwdGlvbiI6IkRldmVsb3AgYSBzeXN0ZW0gdGhhdCBtYXRjaGVzIHN0dWRlbnRzIGZvciBzdHVkeSBncm91cHMgYW5kIGRvdWJ0LXNvbHZpbmcgYmFzZWQgb24gc3ViamVjdHMsIHNraWxsIGxldmVsLCBhbmQgYXZhaWxhYmlsaXR5LiJ9LHsiaWQiOjE3LCJ0aXRsZSI6IkZha2UgUmV2aWV3IERldGVjdGlvbiBTeXN0ZW0iLCJkZXNjcmlwdGlvbiI6IkJ1aWxkIGEgdG9vbCB0aGF0IGFuYWx5c2VzIHByb2R1Y3QgcmV2aWV3cyBhbmQgaWRlbnRpZmllcyBzcGFtLCBwYWlkLCBvciBib3QtZ2VuZXJhdGVkIHJldmlld3MuIn0seyJpZCI6MTgsInRpdGxlIjoiU2VjdXJlIERpZ2l0YWwgRXZpZGVuY2UgTWFuYWdlbWVudCIsImRlc2NyaXB0aW9uIjoiRGV2ZWxvcCBhIHBsYXRmb3JtIGZvciBzZWN1cmVseSBzdG9yaW5nIGRpZ2l0YWwgZXZpZGVuY2Ugd2l0aCB0aW1lc3RhbXBzLCBhY2Nlc3MgY29udHJvbCwgYW5kIGludGVncml0eSB2ZXJpZmljYXRpb24uIn0seyJpZCI6MTksInRpdGxlIjoiU3R1ZGVudCBEcm9wb3V0IFJpc2sgUHJlZGljdG9yIiwiZGVzY3JpcHRpb24iOiJEZXZlbG9wIGEgc3lzdGVtIHRoYXQgdXNlcyBhdHRlbmRhbmNlLCBtYXJrcywgYW5kIGVuZ2FnZW1lbnQgZGF0YSB0byBpZGVudGlmeSBhdC1yaXNrIHN0dWRlbnRzIGVhcmx5IGFuZCBzdWdnZXN0IGludGVydmVudGlvbnMuIn0seyJpZCI6MjAsInRpdGxlIjoiTWVkUmVtaW5kOiBNZWRpY2luZSBhbmQgSGVhbHRoIFRyYWNrZXIiLCJkZXNjcmlwdGlvbiI6IkJ1aWxkIGFuIGFwcCBmb3IgcGF0aWVudHMgYW5kIGVsZGVybHkgcGVvcGxlIHRvIHNjaGVkdWxlIG1lZGljaW5lIHJlbWluZGVycywgdHJhY2sgcmVmaWxscywgYW5kIHNoYXJlIHJlcG9ydHMgd2l0aCBmYW1pbHkgb3IgZG9jdG9ycy4ifV0sInRlYW1zIjpbeyJ0ZWFtTnVtYmVyIjoxLCJxdWVzdGlvbklkIjoxM30seyJ0ZWFtTnVtYmVyIjoyLCJxdWVzdGlvbklkIjoxMn0seyJ0ZWFtTnVtYmVyIjozLCJxdWVzdGlvbklkIjoxMX0seyJ0ZWFtTnVtYmVyIjo0LCJxdWVzdGlvbklkIjoxMH0seyJ0ZWFtTnVtYmVyIjo1LCJxdWVzdGlvbklkIjo3fSx7InRlYW1OdW1iZXIiOjYsInF1ZXN0aW9uSWQiOjE5fSx7InRlYW1OdW1iZXIiOjcsInF1ZXN0aW9uSWQiOjE3fSx7InRlYW1OdW1iZXIiOjgsInF1ZXN0aW9uSWQiOjE2fSx7InRlYW1OdW1iZXIiOjksInF1ZXN0aW9uSWQiOjJ9LHsidGVhbU51bWJlciI6MTAsInF1ZXN0aW9uSWQiOjE1fSx7InRlYW1OdW1iZXIiOjExLCJxdWVzdGlvbklkIjo4fSx7InRlYW1OdW1iZXIiOjEyLCJxdWVzdGlvbklkIjo2fSx7InRlYW1OdW1iZXIiOjEzLCJxdWVzdGlvbklkIjoxOH0seyJ0ZWFtTnVtYmVyIjoxNCwicXVlc3Rpb25JZCI6NH0seyJ0ZWFtTnVtYmVyIjoxNSwicXVlc3Rpb25JZCI6OX0seyJ0ZWFtTnVtYmVyIjoxNiwicXVlc3Rpb25JZCI6MjB9LHsidGVhbU51bWJlciI6MTcsInF1ZXN0aW9uSWQiOjV9LHsidGVhbU51bWJlciI6MTgsInF1ZXN0aW9uSWQiOjN9LHsidGVhbU51bWJlciI6MTksInF1ZXN0aW9uSWQiOjE0fSx7InRlYW1OdW1iZXIiOjIwLCJxdWVzdGlvbklkIjoxfV19";
     let requirePin = false;
     let isStaticMode = false;
-
-    function getStaticStore() {
-      return JSON.parse(atob(STATIC_FALLBACK_B64));
-    }
 
     function getDeviceToken() {
       let token = localStorage.getItem('ps_device_token');
@@ -350,6 +398,8 @@
 
     function showError(msg) {
       errorBox.textContent = msg;
+      errorBox.classList.remove('show');
+      void errorBox.offsetWidth;
       errorBox.classList.add('show');
     }
 
@@ -388,9 +438,8 @@
         }
       } catch {
         isStaticMode = true;
-        const st = getStaticStore();
-        eventBadge.textContent = st.eventTitle;
-        document.title = st.eventTitle + ' — Problem Statement';
+        eventBadge.textContent = STATIC_STORE.eventTitle;
+        document.title = STATIC_STORE.eventTitle + ' — Problem Statement';
         pinField.classList.add('hidden');
         document.getElementById('teamPin').required = false;
       }
@@ -399,7 +448,7 @@
     async function submitClaim(teamName, teamNumber, pin) {
       clearError();
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Verifying...';
+      submitBtn.textContent = 'Unlocking...';
 
       try {
         let data;
@@ -421,18 +470,13 @@
           }
         } else {
           const num = Number(teamNumber);
-          const st = getStaticStore();
-          const team = st.teams.find((t) => t.teamNumber === num);
+          const team = STATIC_STORE.teams.find((t) => t.teamNumber === num);
           if (!team) {
-            showError(`Team Number ${num} is not registered (valid: 1 to ${st.teams.length}).`);
+            showError(`Team Number ${num} is not registered (valid: 1 to ${STATIC_STORE.teams.length}).`);
             return;
           }
-          const q = st.questions.find((item) => item.id === team.questionId);
-          data = {
-            teamNumber: num,
-            teamName,
-            question: q,
-          };
+          const q = STATIC_STORE.questions.find((item) => item.id === team.questionId);
+          data = { teamNumber: num, teamName, question: q };
         }
 
         localStorage.setItem('ps_last_claim', JSON.stringify({
@@ -445,7 +489,7 @@
         showError('Network error. Please check your connection and try again.');
       } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Unlock Problem Statement';
+        submitBtn.textContent = 'Unlock Problem Statement →';
       }
     }
 
