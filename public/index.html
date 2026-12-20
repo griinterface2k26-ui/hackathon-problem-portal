@@ -10,17 +10,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #09090b;
-      --surface: rgba(20, 20, 24, 0.84);
-      --surface-2: rgba(30, 30, 38, 0.88);
+      --bg: #07070a;
+      --surface: rgba(16, 16, 22, 0.88);
+      --surface-2: rgba(26, 26, 36, 0.92);
       --border: rgba(255, 255, 255, 0.1);
       --text: #fafafa;
       --muted: #a1a1aa;
       --gold: #f59e0b;
       --gold-light: #fbbf24;
       --emerald: #10b981;
+      --cyan: #22d3ee;
       --danger: #ef4444;
-      --radius: 20px;
+      --radius: 22px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -40,85 +41,119 @@
       position: relative;
     }
 
+    /* Particle & Confetti Canvas */
+    #particleCanvas, #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #particleCanvas { z-index: 0; }
+    #confettiCanvas { z-index: 50; }
+
     .bg-grid {
       position: fixed;
       inset: 0;
       background-image:
-        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-      background-size: 36px 36px;
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 38px 38px;
       mask-image: radial-gradient(circle at center, black 35%, transparent 85%);
       pointer-events: none;
       z-index: 0;
     }
 
+    /* Sweeping scanner line */
+    .scan-beam {
+      position: fixed;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(245, 158, 11, 0.45), rgba(16, 185, 129, 0.45), transparent);
+      box-shadow: 0 0 20px rgba(245, 158, 11, 0.4);
+      pointer-events: none;
+      z-index: 0;
+      animation: scanSweep 7s linear infinite;
+    }
+
+    @keyframes scanSweep {
+      0% { top: -5%; opacity: 0; }
+      10% { opacity: 0.7; }
+      90% { opacity: 0.7; }
+      100% { top: 105%; opacity: 0; }
+    }
+
     .orb {
       position: fixed;
       border-radius: 50%;
-      filter: blur(90px);
-      opacity: 0.25;
+      filter: blur(95px);
+      opacity: 0.28;
       pointer-events: none;
       z-index: 0;
       animation: floatOrb 12s ease-in-out infinite alternate;
     }
 
-    .orb-1 { width: 320px; height: 320px; background: #f59e0b; top: -90px; right: -80px; }
-    .orb-2 { width: 280px; height: 280px; background: #10b981; bottom: -90px; left: -80px; animation-delay: -5s; }
+    .orb-1 { width: 340px; height: 340px; background: #f59e0b; top: -100px; right: -80px; }
+    .orb-2 { width: 300px; height: 300px; background: #10b981; bottom: -100px; left: -80px; animation-delay: -5s; }
 
     @keyframes floatOrb {
       0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(-25px, 25px) scale(1.12); }
+      100% { transform: translate(-30px, 30px) scale(1.15); }
     }
 
-    /* Animated Floating Robots in Background */
+    /* Animated Floating Robots */
     .robots-bg {
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 0;
+      z-index: 1;
       overflow: hidden;
     }
 
     .robot-float {
       position: absolute;
-      opacity: 0.18;
-      filter: drop-shadow(0 0 14px rgba(245, 158, 11, 0.35));
-      animation: robotBob 7s ease-in-out infinite alternate;
+      opacity: 0.24;
+      filter: drop-shadow(0 0 16px rgba(245, 158, 11, 0.4));
+      animation: robotBob 6.5s ease-in-out infinite alternate;
     }
 
-    .robot-1 { top: 8%; left: 6%; width: 64px; animation-duration: 6.5s; }
-    .robot-2 { top: 14%; right: 7%; width: 76px; animation-duration: 8s; animation-delay: -2s; }
-    .robot-3 { bottom: 10%; left: 8%; width: 72px; animation-duration: 7.5s; animation-delay: -3.5s; }
-    .robot-4 { bottom: 12%; right: 6%; width: 60px; animation-duration: 6s; animation-delay: -1s; }
-    .robot-5 { top: 50%; left: 3%; width: 52px; animation-duration: 9s; animation-delay: -4s; }
+    .robot-1 { top: 7%; left: 5%; width: 68px; animation-duration: 6s; }
+    .robot-2 { top: 12%; right: 6%; width: 80px; animation-duration: 7.5s; animation-delay: -2s; }
+    .robot-3 { bottom: 9%; left: 7%; width: 76px; animation-duration: 7s; animation-delay: -3.5s; }
+    .robot-4 { bottom: 11%; right: 5%; width: 64px; animation-duration: 5.8s; animation-delay: -1s; }
+    .robot-5 { top: 48%; left: 2%; width: 56px; animation-duration: 8.5s; animation-delay: -4s; }
+    .robot-6 { top: 45%; right: 2%; width: 54px; animation-duration: 7.8s; animation-delay: -2.7s; }
 
     @keyframes robotBob {
-      0% { transform: translateY(0px) rotate(-4deg); }
-      50% { transform: translateY(-18px) rotate(4deg); }
-      100% { transform: translateY(8px) rotate(-3deg); }
+      0% { transform: translateY(0px) rotate(-5deg) scale(1); }
+      50% { transform: translateY(-22px) rotate(5deg) scale(1.04); }
+      100% { transform: translateY(10px) rotate(-4deg) scale(0.98); }
     }
 
-    .robot-eye {
-      animation: eyeBlink 3.6s infinite;
-      transform-origin: center;
-    }
-
+    .robot-eye { animation: eyeBlink 3.2s infinite; }
     @keyframes eyeBlink {
-      0%, 92%, 100% { opacity: 1; }
-      95% { opacity: 0.15; }
+      0%, 90%, 100% { opacity: 1; }
+      94% { opacity: 0.12; }
+    }
+
+    .robot-wave { animation: antennaPulse 1.8s ease-in-out infinite; }
+    @keyframes antennaPulse {
+      0%, 100% { opacity: 0.3; r: 3; }
+      50% { opacity: 1; r: 5; }
     }
 
     .container {
       width: 100%;
-      max-width: 470px;
+      max-width: 475px;
       position: relative;
-      z-index: 1;
-      animation: slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 2;
+      animation: slideUpFade 0.7s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     @keyframes slideUpFade {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; transform: translateY(24px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .brand { text-align: center; margin-bottom: 24px; }
@@ -127,66 +162,84 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px;
+      padding: 7px 15px;
       border-radius: 999px;
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: rgba(245, 158, 11, 0.13);
+      border: 1px solid rgba(245, 158, 11, 0.4);
       color: var(--gold-light);
       font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       margin-bottom: 12px;
+      box-shadow: 0 0 20px rgba(245, 158, 11, 0.15);
     }
 
     .badge-dot {
-      width: 7px;
-      height: 7px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: var(--gold-light);
-      box-shadow: 0 0 10px var(--gold);
-      animation: pulseDot 1.8s infinite;
+      box-shadow: 0 0 12px var(--gold);
+      animation: pulseDot 1.6s infinite;
     }
 
     @keyframes pulseDot {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.75); }
+      50% { opacity: 0.4; transform: scale(0.7); }
     }
 
     .brand h1 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 30px;
+      font-size: 32px;
       font-weight: 700;
       letter-spacing: -0.03em;
-      background: linear-gradient(135deg, #ffffff 20%, #fde68a 100%);
+      background: linear-gradient(135deg, #ffffff 15%, #fde68a 60%, #6ee7b7 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .brand p { color: var(--muted); font-size: 14px; margin-top: 6px; }
 
+    /* Animated Glowing Card Wrapper */
+    .card-glow-wrap {
+      position: relative;
+      border-radius: var(--radius);
+      padding: 1.5px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.5), rgba(255, 255, 255, 0.08), rgba(16, 185, 129, 0.5));
+      background-size: 200% 200%;
+      animation: borderFlow 6s ease infinite;
+      box-shadow: 0 25px 65px rgba(0, 0, 0, 0.75);
+    }
+
+    @keyframes borderFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
     .card {
       background: var(--surface);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-radius: calc(var(--radius) - 1.5px);
       padding: 26px 22px;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
       position: relative;
       overflow: hidden;
     }
 
-    .card::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--gold), var(--emerald), transparent);
-      opacity: 0.85;
+    .field {
+      margin-bottom: 18px;
+      animation: fadeSlide 0.5s ease backwards;
     }
+    .field:nth-child(1) { animation-delay: 0.08s; }
+    .field:nth-child(2) { animation-delay: 0.16s; }
+    .field:nth-child(3) { animation-delay: 0.24s; }
 
-    .field { margin-bottom: 18px; }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateX(-10px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
 
     label {
       display: block;
@@ -213,7 +266,7 @@
 
     input:focus {
       border-color: var(--gold);
-      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.16);
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.18);
       transform: translateY(-1px);
     }
 
@@ -233,7 +286,7 @@
       position: relative;
       overflow: hidden;
       transition: transform 0.15s, box-shadow 0.25s;
-      box-shadow: 0 10px 25px rgba(245, 158, 11, 0.25);
+      box-shadow: 0 10px 28px rgba(245, 158, 11, 0.3);
       margin-top: 4px;
     }
 
@@ -242,9 +295,9 @@
       position: absolute;
       top: 0; left: -100%;
       width: 60%; height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
       transform: skewX(-20deg);
-      animation: shimmer 3.2s infinite;
+      animation: shimmer 3s infinite;
     }
 
     @keyframes shimmer {
@@ -252,14 +305,14 @@
       45%, 100% { left: 160%; }
     }
 
-    .btn:hover { box-shadow: 0 14px 30px rgba(245, 158, 11, 0.35); }
+    .btn:hover { box-shadow: 0 14px 34px rgba(245, 158, 11, 0.42); transform: translateY(-1px); }
     .btn:active { transform: scale(0.98); }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
     .error-box {
       display: none;
-      background: rgba(239, 68, 68, 0.12);
-      border: 1px solid rgba(239, 68, 68, 0.4);
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.45);
       color: #fca5a5;
       padding: 12px 14px;
       border-radius: 12px;
@@ -279,22 +332,22 @@
     .result-card { display: none; }
     .result-card.show {
       display: block;
-      animation: revealCard 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+      animation: revealCard 0.65s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     @keyframes revealCard {
-      from { opacity: 0; transform: scale(0.94) translateY(16px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
+      0% { opacity: 0; transform: scale(0.88) translateY(22px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
     }
 
     .congrats-banner {
       text-align: center;
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(16, 185, 129, 0.18));
-      border: 1px solid rgba(251, 191, 36, 0.45);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(16, 185, 129, 0.2));
+      border: 1px solid rgba(251, 191, 36, 0.55);
       border-radius: 14px;
-      padding: 12px 14px;
+      padding: 13px 14px;
       margin-bottom: 18px;
-      animation: blinkBanner 1.4s ease-in-out infinite;
+      animation: blinkBanner 1.3s ease-in-out infinite;
     }
 
     .congrats-title {
@@ -316,12 +369,12 @@
     @keyframes blinkBanner {
       0%, 100% {
         opacity: 1;
-        box-shadow: 0 0 18px rgba(245, 158, 11, 0.35);
+        box-shadow: 0 0 22px rgba(245, 158, 11, 0.4);
         transform: scale(1);
       }
       50% {
         opacity: 0.72;
-        box-shadow: 0 0 4px rgba(245, 158, 11, 0.1);
+        box-shadow: 0 0 6px rgba(245, 158, 11, 0.12);
         transform: scale(0.99);
       }
     }
@@ -363,21 +416,21 @@
     }
 
     .ps-box-blink {
-      border-radius: 14px;
-      padding: 16px;
+      border-radius: 16px;
+      padding: 18px;
       background: rgba(255, 255, 255, 0.04);
-      border: 1.5px solid rgba(245, 158, 11, 0.55);
-      animation: blinkQuestion 1.8s ease-in-out infinite;
+      border: 1.5px solid rgba(245, 158, 11, 0.65);
+      animation: blinkQuestion 1.6s ease-in-out infinite;
     }
 
     @keyframes blinkQuestion {
       0%, 100% {
-        border-color: rgba(251, 191, 36, 0.85);
-        box-shadow: 0 0 22px rgba(245, 158, 11, 0.25);
+        border-color: rgba(251, 191, 36, 0.9);
+        box-shadow: 0 0 26px rgba(245, 158, 11, 0.3);
       }
       50% {
-        border-color: rgba(16, 185, 129, 0.65);
-        box-shadow: 0 0 8px rgba(16, 185, 129, 0.15);
+        border-color: rgba(16, 185, 129, 0.75);
+        box-shadow: 0 0 10px rgba(16, 185, 129, 0.18);
       }
     }
 
@@ -401,15 +454,18 @@
   </style>
 </head>
 <body>
+  <canvas id="particleCanvas"></canvas>
+  <canvas id="confettiCanvas"></canvas>
   <div class="bg-grid"></div>
+  <div class="scan-beam"></div>
   <div class="orb orb-1"></div>
   <div class="orb orb-2"></div>
 
-  <!-- Floating Animated Robots -->
+  <!-- Animated Floating Robots -->
   <div class="robots-bg" aria-hidden="true">
     <svg class="robot-float robot-1" viewBox="0 0 64 64" fill="none">
-      <line x1="32" y1="4" x2="32" y2="14" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
-      <circle cx="32" cy="4" r="3" fill="#fbbf24"/>
+      <line x1="32" y1="5" x2="32" y2="14" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+      <circle class="robot-wave" cx="32" cy="4" r="3" fill="#fbbf24"/>
       <rect x="14" y="14" width="36" height="28" rx="8" stroke="#fbbf24" stroke-width="2.5" fill="#18181b"/>
       <circle class="robot-eye" cx="25" cy="27" r="3.5" fill="#10b981"/>
       <circle class="robot-eye" cx="39" cy="27" r="3.5" fill="#10b981"/>
@@ -418,8 +474,8 @@
     </svg>
 
     <svg class="robot-float robot-2" viewBox="0 0 64 64" fill="none">
-      <line x1="32" y1="4" x2="32" y2="14" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
-      <circle cx="32" cy="4" r="3" fill="#10b981"/>
+      <line x1="32" y1="5" x2="32" y2="14" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
+      <circle class="robot-wave" cx="32" cy="4" r="3" fill="#10b981"/>
       <rect x="14" y="14" width="36" height="28" rx="8" stroke="#10b981" stroke-width="2.5" fill="#18181b"/>
       <circle class="robot-eye" cx="25" cy="27" r="3.5" fill="#fbbf24"/>
       <circle class="robot-eye" cx="39" cy="27" r="3.5" fill="#fbbf24"/>
@@ -428,8 +484,8 @@
     </svg>
 
     <svg class="robot-float robot-3" viewBox="0 0 64 64" fill="none">
-      <line x1="32" y1="4" x2="32" y2="14" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
-      <circle cx="32" cy="4" r="3" fill="#fbbf24"/>
+      <line x1="32" y1="5" x2="32" y2="14" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+      <circle class="robot-wave" cx="32" cy="4" r="3" fill="#fbbf24"/>
       <rect x="14" y="14" width="36" height="28" rx="8" stroke="#fbbf24" stroke-width="2.5" fill="#18181b"/>
       <circle class="robot-eye" cx="25" cy="27" r="3.5" fill="#10b981"/>
       <circle class="robot-eye" cx="39" cy="27" r="3.5" fill="#10b981"/>
@@ -438,8 +494,8 @@
     </svg>
 
     <svg class="robot-float robot-4" viewBox="0 0 64 64" fill="none">
-      <line x1="32" y1="4" x2="32" y2="14" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
-      <circle cx="32" cy="4" r="3" fill="#10b981"/>
+      <line x1="32" y1="5" x2="32" y2="14" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
+      <circle class="robot-wave" cx="32" cy="4" r="3" fill="#10b981"/>
       <rect x="14" y="14" width="36" height="28" rx="8" stroke="#10b981" stroke-width="2.5" fill="#18181b"/>
       <circle class="robot-eye" cx="25" cy="27" r="3.5" fill="#fbbf24"/>
       <circle class="robot-eye" cx="39" cy="27" r="3.5" fill="#fbbf24"/>
@@ -448,13 +504,23 @@
     </svg>
 
     <svg class="robot-float robot-5" viewBox="0 0 64 64" fill="none">
-      <line x1="32" y1="4" x2="32" y2="14" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
-      <circle cx="32" cy="4" r="3" fill="#fbbf24"/>
+      <line x1="32" y1="5" x2="32" y2="14" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+      <circle class="robot-wave" cx="32" cy="4" r="3" fill="#fbbf24"/>
       <rect x="14" y="14" width="36" height="28" rx="8" stroke="#fbbf24" stroke-width="2.5" fill="#18181b"/>
       <circle class="robot-eye" cx="25" cy="27" r="3.5" fill="#10b981"/>
       <circle class="robot-eye" cx="39" cy="27" r="3.5" fill="#10b981"/>
       <rect x="24" y="34" width="16" height="3" rx="1.5" fill="#fbbf24"/>
       <rect x="20" y="44" width="24" height="14" rx="5" stroke="#fbbf24" stroke-width="2.5" fill="#18181b"/>
+    </svg>
+
+    <svg class="robot-float robot-6" viewBox="0 0 64 64" fill="none">
+      <line x1="32" y1="5" x2="32" y2="14" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
+      <circle class="robot-wave" cx="32" cy="4" r="3" fill="#10b981"/>
+      <rect x="14" y="14" width="36" height="28" rx="8" stroke="#10b981" stroke-width="2.5" fill="#18181b"/>
+      <circle class="robot-eye" cx="25" cy="27" r="3.5" fill="#fbbf24"/>
+      <circle class="robot-eye" cx="39" cy="27" r="3.5" fill="#fbbf24"/>
+      <rect x="24" y="34" width="16" height="3" rx="1.5" fill="#10b981"/>
+      <rect x="20" y="44" width="24" height="14" rx="5" stroke="#10b981" stroke-width="2.5" fill="#18181b"/>
     </svg>
   </div>
 
@@ -465,53 +531,128 @@
       <p>Enter your team details once to lock &amp; unlock your challenge.</p>
     </div>
 
-    <div class="card" id="claimCard">
-      <div class="error-box" id="errorBox"></div>
-      <form id="claimForm">
-        <div class="field">
-          <label for="teamName">Team Name</label>
-          <input type="text" id="teamName" placeholder="e.g. Code Crafters" autocomplete="organization" required />
-        </div>
+    <div class="card-glow-wrap">
+      <div class="card" id="claimCard">
+        <div class="error-box" id="errorBox"></div>
+        <form id="claimForm">
+          <div class="field">
+            <label for="teamName">Team Name</label>
+            <input type="text" id="teamName" placeholder="e.g. Code Crafters" autocomplete="organization" required />
+          </div>
 
-        <div class="field">
-          <label for="teamNumber">Team Number (1 – 20)</label>
-          <input type="number" id="teamNumber" inputmode="numeric" min="1" placeholder="e.g. 5" required />
-        </div>
+          <div class="field">
+            <label for="teamNumber">Team Number (1 – 20)</label>
+            <input type="number" id="teamNumber" inputmode="numeric" min="1" placeholder="e.g. 5" required />
+          </div>
 
-        <div class="field hidden" id="pinField">
-          <label for="teamPin">Secret PIN (given by organizer)</label>
-          <input type="password" id="teamPin" inputmode="numeric" maxlength="8" placeholder="4-digit PIN" />
-        </div>
+          <div class="field hidden" id="pinField">
+            <label for="teamPin">Secret PIN (given by organizer)</label>
+            <input type="password" id="teamPin" inputmode="numeric" maxlength="8" placeholder="4-digit PIN" />
+          </div>
 
-        <button type="submit" class="btn" id="submitBtn">Unlock Problem Statement &rarr;</button>
-      </form>
-      <p class="notice">Note: Once submitted, your team cannot change or re-enter another number.</p>
-    </div>
-
-    <div class="card result-card" id="resultCard">
-      <div class="congrats-banner">
-        <div class="congrats-title">&#127881; Congratulations! Your Problem Statement</div>
-        <div class="congrats-sub">Locked exclusively to your team</div>
+          <button type="submit" class="btn" id="submitBtn">Unlock Problem Statement &rarr;</button>
+        </form>
+        <p class="notice">Note: Once submitted, your team cannot change or re-enter another number.</p>
       </div>
 
-      <div class="team-meta">
-        <div class="team-pill">
-          Team #<span id="resTeamNum"></span> &bull; <strong id="resTeamName"></strong>
+      <div class="card result-card" id="resultCard">
+        <div class="congrats-banner">
+          <div class="congrats-title">&#127881; Congratulations! Your Problem Statement</div>
+          <div class="congrats-sub">Locked exclusively to your team</div>
         </div>
-        <div class="status-pill">&#128274; Locked</div>
-      </div>
 
-      <div class="ps-label" id="resPsLabel">Problem Statement</div>
-      <div class="ps-box-blink">
-        <h2 class="ps-title" id="resTitle"></h2>
-        <div class="ps-desc" id="resDesc"></div>
-      </div>
+        <div class="team-meta">
+          <div class="team-pill">
+            Team #<span id="resTeamNum"></span> &bull; <strong id="resTeamName"></strong>
+          </div>
+          <div class="status-pill">&#128274; Locked</div>
+        </div>
 
-      <p class="notice">Take a screenshot now. This device is permanently locked to your team's challenge.</p>
+        <div class="ps-label" id="resPsLabel">Problem Statement</div>
+        <div class="ps-box-blink">
+          <h2 class="ps-title" id="resTitle"></h2>
+          <div class="ps-desc" id="resDesc"></div>
+        </div>
+
+        <p class="notice">Take a screenshot now. This device is permanently locked to your team's challenge.</p>
+      </div>
     </div>
   </div>
 
   <script>
+    // Subtle ambient particle canvas
+    (function initParticles() {
+      const canvas = document.getElementById('particleCanvas');
+      const ctx = canvas.getContext('2d');
+      let w, h;
+      const dots = Array.from({ length: 34 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: Math.random() * 1.8 + 0.6,
+        vx: (Math.random() - 0.5) * 0.0004,
+        vy: (Math.random() - 0.5) * 0.0004,
+        color: Math.random() > 0.5 ? 'rgba(245, 158, 11, 0.45)' : 'rgba(16, 185, 129, 0.45)'
+      }));
+      function resize() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
+      window.addEventListener('resize', resize);
+      resize();
+      function tick() {
+        ctx.clearRect(0, 0, w, h);
+        for (const d of dots) {
+          d.x = (d.x + d.vx + 1) % 1;
+          d.y = (d.y + d.vy + 1) % 1;
+          ctx.beginPath();
+          ctx.arc(d.x * w, d.y * h, d.r, 0, Math.PI * 2);
+          ctx.fillStyle = d.color;
+          ctx.fill();
+        }
+        requestAnimationFrame(tick);
+      }
+      tick();
+    })();
+
+    // Confetti burst on unlock
+    function launchConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#f59e0b', '#fbbf24', '#10b981', '#22d3ee', '#ffffff'];
+      const pieces = Array.from({ length: 75 }, () => ({
+        x: canvas.width / 2,
+        y: canvas.height / 2,
+        vx: (Math.random() - 0.5) * 14,
+        vy: (Math.random() - 0.7) * 14 - 3,
+        size: Math.random() * 7 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        life: 1,
+        rot: Math.random() * 360
+      }));
+      function frame() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        for (const p of pieces) {
+          if (p.life <= 0) continue;
+          alive = true;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.35;
+          p.life -= 0.015;
+          p.rot += 6;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          ctx.restore();
+        }
+        if (alive) requestAnimationFrame(frame);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      frame();
+    }
+
     const STATIC_STORE = {"eventTitle":"SW Hackathon 2026","questions":[{"id":1,"title":"AI-Powered Misinformation Detection","description":"Develop a system to analyse online content and identify potentially manipulated or misleading information."},{"id":2,"title":"Phishing Website Detection System","description":"Develop a machine-learning-based system to identify suspicious websites using URL and webpage characteristics."},{"id":3,"title":"CivicFix: Community Issue Reporting System","description":"Create a platform for citizens to report local issues and track their resolution."},{"id":4,"title":"EventEase: College Event Management System","description":"Build a platform where students can register for events, view schedules, receive updates, and download participation certificates."},{"id":5,"title":"BookLoop: Digital Book Sharing Platform","description":"Create a platform where students can share, exchange, borrow, and donate books within their college."},{"id":6,"title":"Digital Certificate Issuing and Verification Portal","description":"Allow institutions to issue certificates and employers to verify their authenticity."},{"id":7,"title":"College Complaint Tracker","description":"Students often do not know what happens to their complaints. Build a portal to register a complaint, send it to the right department, and track it until it is solved."},{"id":8,"title":"Digital Blood Donor Connection Platform","description":"Develop a platform that connects people searching for blood with donors based on blood group and location."},{"id":9,"title":"AI-Based Fake Job Detection","description":"Build a platform that analyses job advertisements and flags suspicious recruitment patterns."},{"id":10,"title":"Smart Public Transport Optimization","description":"Develop a predictive system to analyse passenger demand and recommend improved transport schedules."},{"id":11,"title":"Intelligent E-Waste Classification","description":"Create a system that classifies electronic waste and recommends appropriate recycling channels."},{"id":12,"title":"UPI Fraud Alert System","description":"Develop a model that flags suspicious transaction patterns and scam messages, and warns users before they make a payment."},{"id":13,"title":"SmartAttend: Face Recognition Attendance System","description":"Build a system that marks student attendance automatically using face recognition and generates daily and monthly attendance reports."},{"id":14,"title":"FarmConnect: Farmer Crop Price Platform","description":"Build a platform where farmers can see live market prices, get crop price predictions, and connect directly with buyers."},{"id":15,"title":"LostLink: Campus Lost and Found Portal","description":"Create a platform to report lost or found items, match them automatically using descriptions or images, and notify owners."},{"id":16,"title":"StudyBuddy: Peer Learning Platform","description":"Develop a system that matches students for study groups and doubt-solving based on subjects, skill level, and availability."},{"id":17,"title":"Fake Review Detection System","description":"Build a tool that analyses product reviews and identifies spam, paid, or bot-generated reviews."},{"id":18,"title":"Secure Digital Evidence Management","description":"Develop a platform for securely storing digital evidence with timestamps, access control, and integrity verification."},{"id":19,"title":"Student Dropout Risk Predictor","description":"Develop a system that uses attendance, marks, and engagement data to identify at-risk students early and suggest interventions."},{"id":20,"title":"MedRemind: Medicine and Health Tracker","description":"Build an app for patients and elderly people to schedule medicine reminders, track refills, and share reports with family or doctors."}],"teams":[{"teamNumber":1,"questionId":13},{"teamNumber":2,"questionId":12},{"teamNumber":3,"questionId":11},{"teamNumber":4,"questionId":10},{"teamNumber":5,"questionId":7},{"teamNumber":6,"questionId":19},{"teamNumber":7,"questionId":17},{"teamNumber":8,"questionId":16},{"teamNumber":9,"questionId":2},{"teamNumber":10,"questionId":15},{"teamNumber":11,"questionId":8},{"teamNumber":12,"questionId":6},{"teamNumber":13,"questionId":18},{"teamNumber":14,"questionId":4},{"teamNumber":15,"questionId":9},{"teamNumber":16,"questionId":20},{"teamNumber":17,"questionId":5},{"teamNumber":18,"questionId":3},{"teamNumber":19,"questionId":14},{"teamNumber":20,"questionId":1}]};
     const claimCard = document.getElementById('claimCard');
     const resultCard = document.getElementById('resultCard');
@@ -545,7 +686,7 @@
       errorBox.classList.remove('show');
     }
 
-    function renderResult(data) {
+    function renderResult(data, celebrate = false) {
       document.getElementById('resTeamNum').textContent = data.teamNumber;
       document.getElementById('resTeamName').textContent = data.teamName;
       document.getElementById('resPsLabel').textContent = `Assigned Challenge #${data.question.id}`;
@@ -554,6 +695,7 @@
 
       claimCard.classList.add('hidden');
       resultCard.classList.add('show');
+      if (celebrate) launchConfetti();
     }
 
     async function loadConfig() {
@@ -582,7 +724,7 @@
       }
     }
 
-    async function submitClaim(teamName, teamNumber, pin) {
+    async function submitClaim(teamName, teamNumber, pin, celebrate = true) {
       clearError();
       submitBtn.disabled = true;
       submitBtn.textContent = 'Locking...';
@@ -622,7 +764,7 @@
           pin: pin || '',
           question: data.question,
         }));
-        renderResult(data);
+        renderResult(data, celebrate);
       } catch {
         showError('Network error. Please check your connection and try again.');
       } finally {
@@ -636,7 +778,7 @@
       const teamName = document.getElementById('teamName').value.trim();
       const teamNumber = document.getElementById('teamNumber').value.trim();
       const pin = document.getElementById('teamPin').value.trim();
-      submitClaim(teamName, teamNumber, pin);
+      submitClaim(teamName, teamNumber, pin, true);
     });
 
     (async () => {
@@ -647,13 +789,13 @@
           const parsed = JSON.parse(saved);
           if (parsed.teamName && parsed.teamNumber) {
             if (parsed.question) {
-              renderResult(parsed);
+              renderResult(parsed, false);
             } else {
-              submitClaim(parsed.teamName, parsed.teamNumber, parsed.pin || '');
+              submitClaim(parsed.teamName, parsed.teamNumber, parsed.pin || '', false);
             }
           }
         } catch {
-          // ignore corrupted storage
+          // ignore
         }
       }
     })();
