@@ -1,0 +1,12 @@
+{
+  "name": "hackathon-problem-portal",
+  "version": "1.0.0",
+  "description": "Mobile-first hackathon problem statement distribution portal with private per-team access and organizer admin console.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

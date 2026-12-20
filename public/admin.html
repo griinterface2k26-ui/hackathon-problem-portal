@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Organizer Admin — Hackathon Portal</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #131a31;
+      --surface-2: #1b2442;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f3f6ff;
+      --muted: #9aa7c7;
+      --accent: #6366f1;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      padding: 20px 16px 48px;
+      line-height: 1.5;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .login-box {
+      max-width: 400px;
+      margin: 60px auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 22px;
+    }
+
+    .login-box h1 { font-size: 22px; margin-bottom: 6px; }
+    .login-box p { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 15px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn:hover { opacity: 0.92; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+    .btn-outline { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
+    .btn-success { background: var(--success); }
+    .btn-warning { background: #d97706; }
+    .btn-danger { background: var(--danger); }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .topbar h1 { font-size: 24px; font-weight: 800; }
+    .topbar p { font-size: 13px; color: var(--muted); }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+
+    .stat-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .stat-val { font-size: 26px; font-weight: 800; margin-top: 4px; }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .panel-header h2 { font-size: 17px; font-weight: 700; }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .url-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-family: monospace;
+      font-size: 13px;
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    th {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .pin-badge {
+      font-family: monospace;
+      font-size: 14px;
+      font-weight: 700;
+      background: rgba(99, 102, 241, 0.16);
+      color: #c7d2fe;
+      padding: 4px 9px;
+      border-radius: 7px;
+      display: inline-block;
+    }
+
+    .status-claimed {
+      color: #6ee7b7;
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .status-unclaimed {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      align-items: end;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .toggle-row input {
+      width: auto;
+      transform: scale(1.2);
+    }
+
+    .error {
+      color: #fca5a5;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <!-- Login View -->
+  <div id="loginView" class="login-box">
+    <h1>Organizer Admin</h1>
+    <p>Only the event organizer can view all problem statements and team mappings.</p>
+    <div id="loginError" class="error hidden"></div>
+    <form id="loginForm">
+      <div class="field" style="margin-bottom: 14px;">
+        <label for="adminPass">Admin Password</label>
+        <input type="password" id="adminPass" placeholder="Enter admin password" required />
+      </div>
+      <button type="submit" class="btn" style="width: 100%;">Sign In</button>
+    </form>
+  </div>
+
+  <!-- Dashboard View -->
+  <div id="dashView" class="wrap hidden">
+    <div class="topbar">
+      <div>
+        <h1 id="dashTitle">Hackathon Organizer Console</h1>
+        <p>Manage team numbers, secret PINs, and problem statement assignments</p>
+      </div>
+      <div class="actions-row">
+        <button class="btn btn-outline" onclick="loadOverview()">Refresh</button>
+        <button class="btn btn-danger" onclick="logout()">Sign Out</button>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-label">Total Team Slots</div>
+        <div class="stat-val" id="statTeams">0</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Claimed</div>
+        <div class="stat-val" id="statClaimed" style="color: var(--success);">0</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Remaining</div>
+        <div class="stat-val" id="statRemaining" style="color: var(--warning);">0</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Problem Statements</div>
+        <div class="stat-val" id="statQuestions">0</div>
+      </div>
+    </div>
+
+    <!-- Mobile Share Links & Projector QR -->
+    <div class="panel">
+      <div class="panel-header">
+        <h2>Projector QR Code &amp; Participant Link</h2>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:center;">
+        <div id="qrBox" style="background:#fff;padding:10px;border-radius:12px;display:inline-flex;">
+          <img id="qrImg" alt="Participant QR Code" width="160" height="160" style="display:block;" />
+        </div>
+        <div style="flex:1;min-width:220px;">
+          <p style="font-size:13px;color:var(--muted);margin-bottom:10px;">
+            Project this QR code on the screen. Teams scan it to enter their Team Name &amp; Team Number.
+          </p>
+          <div id="lanLinks"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('teams', this)">Team Assignments</button>
+      <button class="tab-btn" onclick="switchTab('questions', this)">Problem Statements</button>
+      <button class="tab-btn" onclick="switchTab('settings', this)">Settings</button>
+    </div>
+
+    <!-- Tab 1: Teams -->
+    <div id="tab-teams" class="panel">
+      <div class="panel-header">
+        <h2>Team Number &rarr; Question Mapping</h2>
+        <div class="actions-row">
+          <button class="btn btn-warning btn-sm" onclick="shuffleTeams(false)">Shuffle All</button>
+          <button class="btn btn-outline btn-sm" onclick="shuffleTeams(true)">Shuffle Unclaimed</button>
+          <button class="btn btn-success btn-sm" onclick="addTeam()">+ Add Team Slot</button>
+          <button class="btn btn-outline btn-sm" onclick="exportCsv()">Export CSV</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Team #</th>
+              <th>Secret PIN</th>
+              <th>Claimed By (Team Name)</th>
+              <th>Assigned Problem Statement</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="teamsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Tab 2: Questions -->
+    <div id="tab-questions" class="panel hidden">
+      <div class="panel-header">
+        <h2>All Problem Statements</h2>
+        <button class="btn btn-success btn-sm" onclick="addQuestionPrompt()">+ Add Question</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Title &amp; Description</th>
+              <th>Assigned Teams</th>
+            </tr>
+          </thead>
+          <tbody id="questionsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Tab 3: Settings -->
+    <div id="tab-settings" class="panel hidden">
+      <div class="panel-header">
+        <h2>Event Settings</h2>
+      </div>
+      <form id="settingsForm" class="settings-grid">
+        <div class="field">
+          <label for="setEventTitle">Event Title</label>
+          <input type="text" id="setEventTitle" required />
+        </div>
+        <div class="field">
+          <label>Privacy Mode</label>
+          <label class="toggle-row">
+            <input type="checkbox" id="setRequirePin" />
+            <span>Require Secret PIN (recommended)</span>
+          </label>
+        </div>
+        <div class="field">
+          <label for="setNewPassword">New Admin Password (optional)</label>
+          <input type="password" id="setNewPassword" placeholder="Leave blank to keep current" />
+        </div>
+        <div>
+          <button type="submit" class="btn" style="width: 100%;">Save Settings</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    let token = sessionStorage.getItem('ps_admin_token') || '';
+    let overviewData = null;
+
+    const loginView = document.getElementById('loginView');
+    const dashView = document.getElementById('dashView');
+    const loginError = document.getElementById('loginError');
+
+    async function api(path, method = 'GET', body = null) {
+      const opts = {
+        method,
+        headers: {
+          'Authorization': 'Bearer ' + token,
+          'Content-Type': 'application/json',
+        },
+      };
+      if (body) opts.body = JSON.stringify(body);
+      const res = await fetch(path, opts);
+      const data = await res.json();
+      if (res.status === 401) {
+        logout();
+        throw new Error(data.error || 'Session expired');
+      }
+      if (!res.ok) throw new Error(data.error || 'Request failed');
+      return data;
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      loginError.classList.add('hidden');
+      const password = document.getElementById('adminPass').value;
+      try {
+        const res = await fetch('/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          loginError.textContent = data.error || 'Invalid password';
+          loginError.classList.remove('hidden');
+          return;
+        }
+        token = data.token;
+        sessionStorage.setItem('ps_admin_token', token);
+        showDashboard();
+      } catch {
+        loginError.textContent = 'Connection error.';
+        loginError.classList.remove('hidden');
+      }
+    });
+
+    function logout() {
+      token = '';
+      sessionStorage.removeItem('ps_admin_token');
+      dashView.classList.add('hidden');
+      loginView.classList.remove('hidden');
+    }
+
+    async function showDashboard() {
+      loginView.classList.add('hidden');
+      dashView.classList.remove('hidden');
+      await loadOverview();
+    }
+
+    async function loadOverview() {
+      try {
+        overviewData = await api('/api/admin/overview');
+        renderOverview();
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    function renderOverview() {
+      const { eventTitle, requirePin, questions, teams, lanUrls, port } = overviewData;
+      document.getElementById('dashTitle').textContent = eventTitle + ' — Organizer';
+
+      const claimed = teams.filter((t) => t.claimedAt).length;
+      document.getElementById('statTeams').textContent = teams.length;
+      document.getElementById('statClaimed').textContent = claimed;
+      document.getElementById('statRemaining').textContent = teams.length - claimed;
+      document.getElementById('statQuestions').textContent = questions.length;
+
+      document.getElementById('setEventTitle').value = eventTitle;
+      document.getElementById('setRequirePin').checked = requirePin;
+
+      // LAN URLs & QR
+      const linksDiv = document.getElementById('lanLinks');
+      const isLocalhost = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+      const primaryUrl = (!isLocalhost ? location.origin : (lanUrls[0] || location.origin));
+      const qrImg = document.getElementById('qrImg');
+      qrImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + encodeURIComponent(primaryUrl);
+
+      const urls = isLocalhost ? (lanUrls.length ? lanUrls : [location.origin]) : [location.origin];
+      linksDiv.innerHTML = urls.map((u) => `
+        <span class="url-chip">
+          <span>${u}</span>
+          <button class="btn btn-outline btn-sm" onclick="copyText('${u}')">Copy</button>
+        </span>
+      `).join('');
+
+      // Teams table
+      const tbody = document.getElementById('teamsTableBody');
+      tbody.innerHTML = teams.map((t) => {
+        const options = questions.map((q) =>
+          `<option value="${q.id}" ${q.id === t.questionId ? 'selected' : ''}>#${q.id}: ${escapeHtml(q.title)}</option>`
+        ).join('');
+
+        const claimedHtml = t.claimedName
+          ? `<div class="status-claimed">${escapeHtml(t.claimedName)}</div>
+             <div style="font-size:11px;color:var(--muted);">${new Date(t.claimedAt).toLocaleTimeString()}</div>`
+          : `<span class="status-unclaimed">Not claimed yet</span>`;
+
+        return `
+          <tr>
+            <td><strong>#${t.teamNumber}</strong></td>
+            <td><span class="pin-badge">${t.pin}</span></td>
+            <td>${claimedHtml}</td>
+            <td style="min-width:240px;">
+              <select onchange="assignQuestion(${t.teamNumber}, this.value)">
+                ${options}
+              </select>
+            </td>
+            <td>
+              <div class="actions-row">
+                <button class="btn btn-outline btn-sm" onclick="resetTeam(${t.teamNumber})">Reset</button>
+                <button class="btn btn-danger btn-sm" onclick="deleteTeam(${t.teamNumber})">Del</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      // Questions table
+      const qBody = document.getElementById('questionsTableBody');
+      qBody.innerHTML = questions.map((q) => {
+        const assigned = teams.filter((t) => t.questionId === q.id).map((t) => `#${t.teamNumber}`).join(', ') || 'None';
+        return `
+          <tr>
+            <td><strong>#${q.id}</strong></td>
+            <td>
+              <div style="font-weight:700;margin-bottom:4px;">${escapeHtml(q.title)}</div>
+              <div style="font-size:13px;color:var(--muted);">${escapeHtml(q.description)}</div>
+            </td>
+            <td>${assigned}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function copyText(txt) {
+      navigator.clipboard.writeText(txt).then(() => alert('Copied: ' + txt));
+    }
+
+    function switchTab(name, btn) {
+      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      ['teams', 'questions', 'settings'].forEach((t) => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== name);
+      });
+    }
+
+    async function assignQuestion(teamNumber, questionId) {
+      await api('/api/admin/assign', 'POST', { teamNumber, questionId: Number(questionId) });
+      await loadOverview();
+    }
+
+    async function shuffleTeams(onlyUnclaimed) {
+      const msg = onlyUnclaimed
+        ? 'Shuffle problem statements for unclaimed teams only?'
+        : 'Shuffle problem statements for ALL teams?';
+      if (!confirm(msg)) return;
+      await api('/api/admin/shuffle', 'POST', { onlyUnclaimed });
+      await loadOverview();
+    }
+
+    async function resetTeam(teamNumber) {
+      if (!confirm(`Reset claim for Team #${teamNumber}?`)) return;
+      const regen = confirm('Also generate a new Secret PIN for this team?');
+      await api('/api/admin/reset-team', 'POST', { teamNumber, regeneratePin: regen });
+      await loadOverview();
+    }
+
+    async function addTeam() {
+      await api('/api/admin/add-team', 'POST', {});
+      await loadOverview();
+    }
+
+    async function deleteTeam(teamNumber) {
+      if (!confirm(`Delete Team #${teamNumber} slot?`)) return;
+      await api('/api/admin/delete-team', 'POST', { teamNumber });
+      await loadOverview();
+    }
+
+    async function addQuestionPrompt() {
+      const title = prompt('Enter Problem Statement Title:');
+      if (!title) return;
+      const description = prompt('Enter Problem Statement Description:');
+      if (!description) return;
+      await api('/api/admin/add-question', 'POST', { title, description });
+      await loadOverview();
+    }
+
+    document.getElementById('settingsForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const eventTitle = document.getElementById('setEventTitle').value.trim();
+      const requirePin = document.getElementById('setRequirePin').checked;
+      const newPassword = document.getElementById('setNewPassword').value.trim();
+      await api('/api/admin/update-settings', 'POST', { eventTitle, requirePin, newPassword });
+      document.getElementById('setNewPassword').value = '';
+      alert('Settings saved!');
+      await loadOverview();
+    });
+
+    function exportCsv() {
+      if (!overviewData) return;
+      const { teams, questions } = overviewData;
+      const qMap = new Map(questions.map((q) => [q.id, q]));
+      const rows = [['Team Number', 'Secret PIN', 'Claimed Team Name', 'Question ID', 'Question Title']];
+      teams.forEach((t) => {
+        const q = qMap.get(t.questionId) || {};
+        rows.push([
+          t.teamNumber,
+          t.pin,
+          t.claimedName || '',
+          t.questionId,
+          `"${String(q.title || '').replace(/"/g, '""')}"`
+        ]);
+      });
+      const csv = rows.map((r) => r.join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'hackathon_team_assignments.csv';
+      a.click();
+    }
+
+    if (token) {
+      showDashboard();
+    }
+  </script>
+</body>
+</html>

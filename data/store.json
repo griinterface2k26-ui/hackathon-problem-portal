@@ -1,0 +1,269 @@
+{
+  "adminPassword": "admin123",
+  "requirePin": false,
+  "eventTitle": "SW Hackathon 2026",
+  "questions": [
+    {
+      "id": 1,
+      "title": "AI-Powered Misinformation Detection",
+      "description": "Develop a system to analyse online content and identify potentially manipulated or misleading information."
+    },
+    {
+      "id": 2,
+      "title": "Phishing Website Detection System",
+      "description": "Develop a machine-learning-based system to identify suspicious websites using URL and webpage characteristics."
+    },
+    {
+      "id": 3,
+      "title": "CivicFix: Community Issue Reporting System",
+      "description": "Create a platform for citizens to report local issues and track their resolution."
+    },
+    {
+      "id": 4,
+      "title": "EventEase: College Event Management System",
+      "description": "Build a platform where students can register for events, view schedules, receive updates, and download participation certificates."
+    },
+    {
+      "id": 5,
+      "title": "BookLoop: Digital Book Sharing Platform",
+      "description": "Create a platform where students can share, exchange, borrow, and donate books within their college."
+    },
+    {
+      "id": 6,
+      "title": "Digital Certificate Issuing and Verification Portal",
+      "description": "Allow institutions to issue certificates and employers to verify their authenticity."
+    },
+    {
+      "id": 7,
+      "title": "College Complaint Tracker",
+      "description": "Students often do not know what happens to their complaints. Build a portal to register a complaint, send it to the right department, and track it until it is solved."
+    },
+    {
+      "id": 8,
+      "title": "Digital Blood Donor Connection Platform",
+      "description": "Develop a platform that connects people searching for blood with donors based on blood group and location."
+    },
+    {
+      "id": 9,
+      "title": "AI-Based Fake Job Detection",
+      "description": "Build a platform that analyses job advertisements and flags suspicious recruitment patterns."
+    },
+    {
+      "id": 10,
+      "title": "Smart Public Transport Optimization",
+      "description": "Develop a predictive system to analyse passenger demand and recommend improved transport schedules."
+    },
+    {
+      "id": 11,
+      "title": "Intelligent E-Waste Classification",
+      "description": "Create a system that classifies electronic waste and recommends appropriate recycling channels."
+    },
+    {
+      "id": 12,
+      "title": "UPI Fraud Alert System",
+      "description": "Develop a model that flags suspicious transaction patterns and scam messages, and warns users before they make a payment."
+    },
+    {
+      "id": 13,
+      "title": "SmartAttend: Face Recognition Attendance System",
+      "description": "Build a system that marks student attendance automatically using face recognition and generates daily and monthly attendance reports."
+    },
+    {
+      "id": 14,
+      "title": "FarmConnect: Farmer Crop Price Platform",
+      "description": "Build a platform where farmers can see live market prices, get crop price predictions, and connect directly with buyers."
+    },
+    {
+      "id": 15,
+      "title": "LostLink: Campus Lost and Found Portal",
+      "description": "Create a platform to report lost or found items, match them automatically using descriptions or images, and notify owners."
+    },
+    {
+      "id": 16,
+      "title": "StudyBuddy: Peer Learning Platform",
+      "description": "Develop a system that matches students for study groups and doubt-solving based on subjects, skill level, and availability."
+    },
+    {
+      "id": 17,
+      "title": "Fake Review Detection System",
+      "description": "Build a tool that analyses product reviews and identifies spam, paid, or bot-generated reviews."
+    },
+    {
+      "id": 18,
+      "title": "Secure Digital Evidence Management",
+      "description": "Develop a platform for securely storing digital evidence with timestamps, access control, and integrity verification."
+    },
+    {
+      "id": 19,
+      "title": "Student Dropout Risk Predictor",
+      "description": "Develop a system that uses attendance, marks, and engagement data to identify at-risk students early and suggest interventions."
+    },
+    {
+      "id": 20,
+      "title": "MedRemind: Medicine and Health Tracker",
+      "description": "Build an app for patients and elderly people to schedule medicine reminders, track refills, and share reports with family or doctors."
+    }
+  ],
+  "teams": [
+    {
+      "teamNumber": 1,
+      "pin": "9514",
+      "questionId": 13,
+      "claimedName": null,
+      "claimedAt": null,
+      "deviceToken": null
+    },
+    {
+      "teamNumber": 2,
+      "pin": "5962",
+      "questionId": 12,
+      "claimedName": null,
+      "claimedAt": null,
+      "deviceToken": null
+    },
+    {
+      "teamNumber": 3,
+      "pin": "7473",
+      "questionId": 11,
+      "claimedName": null,
+      "claimedAt": null,
+      "deviceToken": null
+    },
+    {
+      "teamNumber": 4,
+      "pin": "2705",
+      "questionId": 10,
+      "claimedName": null,
+      "claimedAt": null,
+      "deviceToken": null
+    },
+    {
+      "teamNumber": 5,
+      "pin": "4892",
+      "questionId": 7,
+      "claimedName": null,
+      "claimedAt": null,
+      "deviceToken": null
+    },
+    {
+      "teamNumber": 6,
+      "pin": "2246",
+      "questionId": 19,
+      "claimedName": null,
+      "claimedAt": null,
+      "deviceToken": null
+    },
+    {
+      "teamNumber": 7,
+      "pin": "6781",
+      "questionId": 17,
+      "claimedName": null,
+      "claimedAt": null,
+      "deviceToken": null
+    },
+    {
+      "teamNumber": 8,
+      "pin": "6857",
+      "questionId": 16,
+      "claimedName": null,
+      "claimedAt": null,
+      "deviceToken": null
+    },
+    {
+      "teamNumber": 9,
+      "pin": "2158",
+      "questionId": 2,
+      "claimedName": null,
+      "claimedAt": null,
+      "deviceToken": null
+    },
+    {
+      "teamNumber": 10,
+      "pin": "9225",
+      "questionId": 15,
+      "claimedName": null,
+      "claimedAt": null,
+      "deviceToken": null
+    },
+    {
+      "teamNumber": 11,
+      "pin": "6038",
+      "questionId": 8,
+      "claimedName": null,
+      "claimedAt": null,
+      "deviceToken": null
+    },
+    {
+      "teamNumber": 12,
+      "pin": "6406",
+      "questionId": 6,
+      "claimedName": null,
+      "claimedAt": null,
+      "deviceToken": null
+    },
+    {
+      "teamNumber": 13,
+      "pin": "3604",
+      "questionId": 18,
+      "claimedName": null,
+      "claimedAt": null,
+      "deviceToken": null
+    },
+    {
+      "teamNumber": 14,
+      "pin": "7781",
+      "questionId": 4,
+      "claimedName": null,
+      "claimedAt": null,
+      "deviceToken": null
+    },
+    {
+      "teamNumber": 15,
+      "pin": "1063",
+      "questionId": 9,
+      "claimedName": null,
+      "claimedAt": null,
+      "deviceToken": null
+    },
+    {
+      "teamNumber": 16,
+      "pin": "8662",
+      "questionId": 20,
+      "claimedName": null,
+      "claimedAt": null,
+      "deviceToken": null
+    },
+    {
+      "teamNumber": 17,
+      "pin": "3620",
+      "questionId": 5,
+      "claimedName": null,
+      "claimedAt": null,
+      "deviceToken": null
+    },
+    {
+      "teamNumber": 18,
+      "pin": "2029",
+      "questionId": 3,
+      "claimedName": null,
+      "claimedAt": null,
+      "deviceToken": null
+    },
+    {
+      "teamNumber": 19,
+      "pin": "7912",
+      "questionId": 14,
+      "claimedName": null,
+      "claimedAt": null,
+      "deviceToken": null
+    },
+    {
+      "teamNumber": 20,
+      "pin": "8705",
+      "questionId": 1,
+      "claimedName": null,
+      "claimedAt": null,
+      "deviceToken": null
+    }
+  ]
+}

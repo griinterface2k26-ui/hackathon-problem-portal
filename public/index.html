@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Hackathon Problem Statement Portal</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #131a31;
+      --surface-2: #1b2442;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f3f6ff;
+      --muted: #9aa7c7;
+      --accent: #6366f1;
+      --accent-2: #22d3ee;
+      --success: #10b981;
+      --danger: #ef4444;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top right, #1e2952 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+      line-height: 1.5;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 460px;
+    }
+
+    .brand {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.15);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      color: #a5b4fc;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .brand h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #ffffff 0%, #a5b4fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 6px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 7px;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 16px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+    }
+
+    input::placeholder {
+      color: #64748b;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, var(--accent), #4f46e5);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.2s;
+      margin-top: 4px;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      margin-top: 14px;
+      font-size: 14px;
+      padding: 11px 14px;
+    }
+
+    .error-box {
+      display: none;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .error-box.show {
+      display: block;
+    }
+
+    .result-card {
+      display: none;
+    }
+
+    .result-card.show {
+      display: block;
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .team-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .team-pill {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .team-pill strong {
+      color: var(--text);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .ps-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-2);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .ps-title {
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 12px;
+      color: #ffffff;
+    }
+
+    .ps-desc {
+      font-size: 15px;
+      color: #dbe4ff;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      line-height: 1.6;
+    }
+
+    .notice {
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="brand">
+      <div class="badge" id="eventBadge">Hackathon Portal</div>
+      <h1>Your Problem Statement</h1>
+      <p>Enter your team details to unlock your assigned challenge.</p>
+    </div>
+
+    <!-- Login / Claim Card -->
+    <div class="card" id="claimCard">
+      <div class="error-box" id="errorBox"></div>
+      <form id="claimForm">
+        <div class="field">
+          <label for="teamName">Team Name</label>
+          <input
+            type="text"
+            id="teamName"
+            placeholder="e.g. Code Crafters"
+            autocomplete="organization"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="teamNumber">Team Number</label>
+          <input
+            type="number"
+            id="teamNumber"
+            inputmode="numeric"
+            min="1"
+            placeholder="e.g. 5"
+            required
+          />
+        </div>
+
+        <div class="field hidden" id="pinField">
+          <label for="teamPin">Secret PIN (given by organizer)</label>
+          <input
+            type="password"
+            id="teamPin"
+            inputmode="numeric"
+            maxlength="8"
+            placeholder="4-digit PIN"
+          />
+        </div>
+
+        <button type="submit" class="btn" id="submitBtn">Unlock Problem Statement</button>
+      </form>
+      <p class="notice">Each team can only view its own assigned problem statement.</p>
+    </div>
+
+    <!-- Result Card -->
+    <div class="card result-card" id="resultCard">
+      <div class="team-meta">
+        <div class="team-pill">
+          Team #<span id="resTeamNum"></span> &bull; <strong id="resTeamName"></strong>
+        </div>
+        <div class="status-pill">&#128274; Private to your team</div>
+      </div>
+
+      <div class="ps-label" id="resPsLabel">Problem Statement</div>
+      <h2 class="ps-title" id="resTitle"></h2>
+      <div class="ps-desc" id="resDesc"></div>
+
+      <p class="notice">Keep this screen or bookmark this page. Do not share with other teams.</p>
+      <button type="button" class="btn btn-secondary" id="switchBtn">Switch / Re-enter Team</button>
+    </div>
+  </div>
+
+  <script>
+    const claimCard = document.getElementById('claimCard');
+    const resultCard = document.getElementById('resultCard');
+    const claimForm = document.getElementById('claimForm');
+    const errorBox = document.getElementById('errorBox');
+    const pinField = document.getElementById('pinField');
+    const submitBtn = document.getElementById('submitBtn');
+    const eventBadge = document.getElementById('eventBadge');
+
+    let requirePin = true;
+
+    function getDeviceToken() {
+      let token = localStorage.getItem('ps_device_token');
+      if (!token) {
+        token = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random());
+        localStorage.setItem('ps_device_token', token);
+      }
+      return token;
+    }
+
+    function showError(msg) {
+      errorBox.textContent = msg;
+      errorBox.classList.add('show');
+    }
+
+    function clearError() {
+      errorBox.textContent = '';
+      errorBox.classList.remove('show');
+    }
+
+    function renderResult(data) {
+      document.getElementById('resTeamNum').textContent = data.teamNumber;
+      document.getElementById('resTeamName').textContent = data.teamName;
+      document.getElementById('resPsLabel').textContent = `Assigned Challenge #${data.question.id}`;
+      document.getElementById('resTitle').textContent = data.question.title;
+      document.getElementById('resDesc').textContent = data.question.description;
+
+      claimCard.classList.add('hidden');
+      resultCard.classList.add('show');
+    }
+
+    async function loadConfig() {
+      try {
+        const res = await fetch('/api/public-config');
+        const cfg = await res.json();
+        if (cfg.eventTitle) {
+          eventBadge.textContent = cfg.eventTitle;
+          document.title = cfg.eventTitle + ' — Problem Statement';
+        }
+        requirePin = Boolean(cfg.requirePin);
+        if (requirePin) {
+          pinField.classList.remove('hidden');
+          document.getElementById('teamPin').required = true;
+        } else {
+          pinField.classList.add('hidden');
+          document.getElementById('teamPin').required = false;
+        }
+      } catch {
+        // fallback silently
+      }
+    }
+
+    async function submitClaim(teamName, teamNumber, pin) {
+      clearError();
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Verifying...';
+
+      try {
+        const res = await fetch('/api/claim', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            teamName,
+            teamNumber: Number(teamNumber),
+            pin,
+            deviceToken: getDeviceToken(),
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showError(data.error || 'Could not unlock problem statement.');
+          return;
+        }
+
+        localStorage.setItem('ps_last_claim', JSON.stringify({
+          teamName: data.teamName,
+          teamNumber: data.teamNumber,
+          pin: pin || '',
+        }));
+        renderResult(data);
+      } catch {
+        showError('Network error. Please make sure you are connected to the event Wi-Fi.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Unlock Problem Statement';
+      }
+    }
+
+    claimForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const teamName = document.getElementById('teamName').value.trim();
+      const teamNumber = document.getElementById('teamNumber').value.trim();
+      const pin = document.getElementById('teamPin').value.trim();
+      submitClaim(teamName, teamNumber, pin);
+    });
+
+    document.getElementById('switchBtn').addEventListener('click', () => {
+      localStorage.removeItem('ps_last_claim');
+      resultCard.classList.remove('show');
+      claimCard.classList.remove('hidden');
+    });
+
+    (async () => {
+      await loadConfig();
+      const saved = localStorage.getItem('ps_last_claim');
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          if (parsed.teamName && parsed.teamNumber) {
+            document.getElementById('teamName').value = parsed.teamName;
+            document.getElementById('teamNumber').value = parsed.teamNumber;
+            if (parsed.pin) document.getElementById('teamPin').value = parsed.pin;
+            submitClaim(parsed.teamName, parsed.teamNumber, parsed.pin || '');
+          }
+        } catch {
+          localStorage.removeItem('ps_last_claim');
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
