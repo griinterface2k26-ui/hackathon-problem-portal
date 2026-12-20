@@ -164,12 +164,22 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, 403, { error: 'Invalid Secret PIN for this Team Number.' });
       }
 
+      // Prevent the same Team Name from claiming multiple Team Numbers
+      const duplicateNameTeam = store.teams.find(
+        (t) => t.teamNumber !== teamNumber && t.claimedName && t.claimedName.toLowerCase() === teamName.toLowerCase()
+      );
+      if (duplicateNameTeam) {
+        return sendJson(res, 409, {
+          error: `Team Name "${teamName}" has already claimed Team #${duplicateNameTeam.teamNumber}.`,
+        });
+      }
+
       if (team.claimedName) {
         const sameName = team.claimedName.toLowerCase() === teamName.toLowerCase();
         const sameDevice = clientDeviceToken && team.deviceToken === clientDeviceToken;
         if (!sameName && !sameDevice) {
           return sendJson(res, 409, {
-            error: `Team Number ${teamNumber} has already been claimed by "${team.claimedName}". Contact the organizer if this is a mistake.`,
+            error: `Team Number ${teamNumber} has already been claimed. Contact the organizer if this is a mistake.`,
           });
         }
       } else {

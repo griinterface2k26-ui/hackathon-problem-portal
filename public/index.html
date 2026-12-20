@@ -11,9 +11,9 @@
   <style>
     :root {
       --bg: #09090b;
-      --surface: rgba(20, 20, 24, 0.82);
-      --surface-2: rgba(30, 30, 38, 0.85);
-      --border: rgba(255, 255, 255, 0.09);
+      --surface: rgba(20, 20, 24, 0.84);
+      --surface-2: rgba(30, 30, 38, 0.88);
+      --border: rgba(255, 255, 255, 0.1);
       --text: #fafafa;
       --muted: #a1a1aa;
       --gold: #f59e0b;
@@ -56,7 +56,7 @@
       position: fixed;
       border-radius: 50%;
       filter: blur(90px);
-      opacity: 0.28;
+      opacity: 0.25;
       pointer-events: none;
       z-index: 0;
       animation: floatOrb 12s ease-in-out infinite alternate;
@@ -70,9 +70,47 @@
       100% { transform: translate(-25px, 25px) scale(1.12); }
     }
 
+    /* Animated Floating Robots in Background */
+    .robots-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .robot-float {
+      position: absolute;
+      opacity: 0.18;
+      filter: drop-shadow(0 0 14px rgba(245, 158, 11, 0.35));
+      animation: robotBob 7s ease-in-out infinite alternate;
+    }
+
+    .robot-1 { top: 8%; left: 6%; width: 64px; animation-duration: 6.5s; }
+    .robot-2 { top: 14%; right: 7%; width: 76px; animation-duration: 8s; animation-delay: -2s; }
+    .robot-3 { bottom: 10%; left: 8%; width: 72px; animation-duration: 7.5s; animation-delay: -3.5s; }
+    .robot-4 { bottom: 12%; right: 6%; width: 60px; animation-duration: 6s; animation-delay: -1s; }
+    .robot-5 { top: 50%; left: 3%; width: 52px; animation-duration: 9s; animation-delay: -4s; }
+
+    @keyframes robotBob {
+      0% { transform: translateY(0px) rotate(-4deg); }
+      50% { transform: translateY(-18px) rotate(4deg); }
+      100% { transform: translateY(8px) rotate(-3deg); }
+    }
+
+    .robot-eye {
+      animation: eyeBlink 3.6s infinite;
+      transform-origin: center;
+    }
+
+    @keyframes eyeBlink {
+      0%, 92%, 100% { opacity: 1; }
+      95% { opacity: 0.15; }
+    }
+
     .container {
       width: 100%;
-      max-width: 460px;
+      max-width: 470px;
       position: relative;
       z-index: 1;
       animation: slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1);
@@ -218,19 +256,6 @@
     .btn:active { transform: scale(0.98); }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    .btn-secondary {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      margin-top: 16px;
-      font-size: 14px;
-      font-weight: 600;
-      padding: 12px 16px;
-      box-shadow: none;
-    }
-
-    .btn-secondary::after { display: none; }
-
     .error-box {
       display: none;
       background: rgba(239, 68, 68, 0.12);
@@ -262,14 +287,53 @@
       to { opacity: 1; transform: scale(1) translateY(0); }
     }
 
+    .congrats-banner {
+      text-align: center;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(16, 185, 129, 0.18));
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      animation: blinkBanner 1.4s ease-in-out infinite;
+    }
+
+    .congrats-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #fde68a;
+      text-transform: uppercase;
+    }
+
+    .congrats-sub {
+      font-size: 12px;
+      color: #a7f3d0;
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    @keyframes blinkBanner {
+      0%, 100% {
+        opacity: 1;
+        box-shadow: 0 0 18px rgba(245, 158, 11, 0.35);
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.72;
+        box-shadow: 0 0 4px rgba(245, 158, 11, 0.1);
+        transform: scale(0.99);
+      }
+    }
+
     .team-meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      padding-bottom: 16px;
+      padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       flex-wrap: wrap;
     }
 
@@ -298,27 +362,41 @@
       margin-bottom: 8px;
     }
 
+    .ps-box-blink {
+      border-radius: 14px;
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1.5px solid rgba(245, 158, 11, 0.55);
+      animation: blinkQuestion 1.8s ease-in-out infinite;
+    }
+
+    @keyframes blinkQuestion {
+      0%, 100% {
+        border-color: rgba(251, 191, 36, 0.85);
+        box-shadow: 0 0 22px rgba(245, 158, 11, 0.25);
+      }
+      50% {
+        border-color: rgba(16, 185, 129, 0.65);
+        box-shadow: 0 0 8px rgba(16, 185, 129, 0.15);
+      }
+    }
+
     .ps-title {
       font-family: 'Space Grotesk', sans-serif;
       font-size: 22px;
       font-weight: 700;
       line-height: 1.3;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
       color: #ffffff;
     }
 
     .ps-desc {
       font-size: 15px;
       color: #e4e4e7;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--gold);
-      border-radius: 12px;
-      padding: 16px;
       line-height: 1.65;
     }
 
-    .notice { margin-top: 14px; font-size: 12px; color: var(--muted); text-align: center; }
+    .notice { margin-top: 16px; font-size: 12px; color: var(--muted); text-align: center; }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -327,11 +405,64 @@
   <div class="orb orb-1"></div>
   <div class="orb orb-2"></div>
 
+  <!-- Floating Animated Robots -->
+  <div class="robots-bg" aria-hidden="true">
+    <svg class="robot-float robot-1" viewBox="0 0 64 64" fill="none">
+      <line x1="32" y1="4" x2="32" y2="14" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="32" cy="4" r="3" fill="#fbbf24"/>
+      <rect x="14" y="14" width="36" height="28" rx="8" stroke="#fbbf24" stroke-width="2.5" fill="#18181b"/>
+      <circle class="robot-eye" cx="25" cy="27" r="3.5" fill="#10b981"/>
+      <circle class="robot-eye" cx="39" cy="27" r="3.5" fill="#10b981"/>
+      <rect x="24" y="34" width="16" height="3" rx="1.5" fill="#fbbf24"/>
+      <rect x="20" y="44" width="24" height="14" rx="5" stroke="#fbbf24" stroke-width="2.5" fill="#18181b"/>
+    </svg>
+
+    <svg class="robot-float robot-2" viewBox="0 0 64 64" fill="none">
+      <line x1="32" y1="4" x2="32" y2="14" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="32" cy="4" r="3" fill="#10b981"/>
+      <rect x="14" y="14" width="36" height="28" rx="8" stroke="#10b981" stroke-width="2.5" fill="#18181b"/>
+      <circle class="robot-eye" cx="25" cy="27" r="3.5" fill="#fbbf24"/>
+      <circle class="robot-eye" cx="39" cy="27" r="3.5" fill="#fbbf24"/>
+      <rect x="24" y="34" width="16" height="3" rx="1.5" fill="#10b981"/>
+      <rect x="20" y="44" width="24" height="14" rx="5" stroke="#10b981" stroke-width="2.5" fill="#18181b"/>
+    </svg>
+
+    <svg class="robot-float robot-3" viewBox="0 0 64 64" fill="none">
+      <line x1="32" y1="4" x2="32" y2="14" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="32" cy="4" r="3" fill="#fbbf24"/>
+      <rect x="14" y="14" width="36" height="28" rx="8" stroke="#fbbf24" stroke-width="2.5" fill="#18181b"/>
+      <circle class="robot-eye" cx="25" cy="27" r="3.5" fill="#10b981"/>
+      <circle class="robot-eye" cx="39" cy="27" r="3.5" fill="#10b981"/>
+      <rect x="24" y="34" width="16" height="3" rx="1.5" fill="#fbbf24"/>
+      <rect x="20" y="44" width="24" height="14" rx="5" stroke="#fbbf24" stroke-width="2.5" fill="#18181b"/>
+    </svg>
+
+    <svg class="robot-float robot-4" viewBox="0 0 64 64" fill="none">
+      <line x1="32" y1="4" x2="32" y2="14" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="32" cy="4" r="3" fill="#10b981"/>
+      <rect x="14" y="14" width="36" height="28" rx="8" stroke="#10b981" stroke-width="2.5" fill="#18181b"/>
+      <circle class="robot-eye" cx="25" cy="27" r="3.5" fill="#fbbf24"/>
+      <circle class="robot-eye" cx="39" cy="27" r="3.5" fill="#fbbf24"/>
+      <rect x="24" y="34" width="16" height="3" rx="1.5" fill="#10b981"/>
+      <rect x="20" y="44" width="24" height="14" rx="5" stroke="#10b981" stroke-width="2.5" fill="#18181b"/>
+    </svg>
+
+    <svg class="robot-float robot-5" viewBox="0 0 64 64" fill="none">
+      <line x1="32" y1="4" x2="32" y2="14" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="32" cy="4" r="3" fill="#fbbf24"/>
+      <rect x="14" y="14" width="36" height="28" rx="8" stroke="#fbbf24" stroke-width="2.5" fill="#18181b"/>
+      <circle class="robot-eye" cx="25" cy="27" r="3.5" fill="#10b981"/>
+      <circle class="robot-eye" cx="39" cy="27" r="3.5" fill="#10b981"/>
+      <rect x="24" y="34" width="16" height="3" rx="1.5" fill="#fbbf24"/>
+      <rect x="20" y="44" width="24" height="14" rx="5" stroke="#fbbf24" stroke-width="2.5" fill="#18181b"/>
+    </svg>
+  </div>
+
   <div class="container">
     <div class="brand">
       <div class="badge"><span class="badge-dot"></span><span id="eventBadge">SW Hackathon 2026</span></div>
       <h1>Your Problem Statement</h1>
-      <p>Enter your team details to unlock your assigned challenge.</p>
+      <p>Enter your team details once to lock &amp; unlock your challenge.</p>
     </div>
 
     <div class="card" id="claimCard">
@@ -354,23 +485,29 @@
 
         <button type="submit" class="btn" id="submitBtn">Unlock Problem Statement &rarr;</button>
       </form>
-      <p class="notice">Each team can only view its own assigned problem statement.</p>
+      <p class="notice">Note: Once submitted, your team cannot change or re-enter another number.</p>
     </div>
 
     <div class="card result-card" id="resultCard">
+      <div class="congrats-banner">
+        <div class="congrats-title">&#127881; Congratulations! Your Problem Statement</div>
+        <div class="congrats-sub">Locked exclusively to your team</div>
+      </div>
+
       <div class="team-meta">
         <div class="team-pill">
           Team #<span id="resTeamNum"></span> &bull; <strong id="resTeamName"></strong>
         </div>
-        <div class="status-pill">&#128274; Private to your team</div>
+        <div class="status-pill">&#128274; Locked</div>
       </div>
 
       <div class="ps-label" id="resPsLabel">Problem Statement</div>
-      <h2 class="ps-title" id="resTitle"></h2>
-      <div class="ps-desc" id="resDesc"></div>
+      <div class="ps-box-blink">
+        <h2 class="ps-title" id="resTitle"></h2>
+        <div class="ps-desc" id="resDesc"></div>
+      </div>
 
-      <p class="notice">Take a screenshot or keep this tab open. Do not share with other teams.</p>
-      <button type="button" class="btn btn-secondary" id="switchBtn">Switch / Re-enter Team</button>
+      <p class="notice">Take a screenshot now. This device is permanently locked to your team's challenge.</p>
     </div>
   </div>
 
@@ -448,7 +585,7 @@
     async function submitClaim(teamName, teamNumber, pin) {
       clearError();
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Unlocking...';
+      submitBtn.textContent = 'Locking...';
 
       try {
         let data;
@@ -479,10 +616,11 @@
           data = { teamNumber: num, teamName, question: q };
         }
 
-        localStorage.setItem('ps_last_claim', JSON.stringify({
+        localStorage.setItem('ps_locked_claim', JSON.stringify({
           teamName: data.teamName,
           teamNumber: data.teamNumber,
           pin: pin || '',
+          question: data.question,
         }));
         renderResult(data);
       } catch {
@@ -501,26 +639,21 @@
       submitClaim(teamName, teamNumber, pin);
     });
 
-    document.getElementById('switchBtn').addEventListener('click', () => {
-      localStorage.removeItem('ps_last_claim');
-      resultCard.classList.remove('show');
-      claimCard.classList.remove('hidden');
-    });
-
     (async () => {
       await loadConfig();
-      const saved = localStorage.getItem('ps_last_claim');
+      const saved = localStorage.getItem('ps_locked_claim') || localStorage.getItem('ps_last_claim');
       if (saved) {
         try {
           const parsed = JSON.parse(saved);
           if (parsed.teamName && parsed.teamNumber) {
-            document.getElementById('teamName').value = parsed.teamName;
-            document.getElementById('teamNumber').value = parsed.teamNumber;
-            if (parsed.pin) document.getElementById('teamPin').value = parsed.pin;
-            submitClaim(parsed.teamName, parsed.teamNumber, parsed.pin || '');
+            if (parsed.question) {
+              renderResult(parsed);
+            } else {
+              submitClaim(parsed.teamName, parsed.teamNumber, parsed.pin || '');
+            }
           }
         } catch {
-          localStorage.removeItem('ps_last_claim');
+          // ignore corrupted storage
         }
       }
     })();
